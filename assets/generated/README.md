@@ -43,7 +43,7 @@ no text no watermark, 16:9 widescreen full bleed
 
 | 文件 | 场景 ID | 用途 |
 |------|---------|------|
-| `scene-cover-title.png` | cover_title | **封面** · 三城远景 |
+| `scene-cover-title.png` | cover_title | **封面** · 三城远景 · Melody Miles 彩虹路 · 2026-08-30 重生成 |
 | `scene-childhood-home.png` | childhood_home | **创角** · 童年院落 |
 | `scene-hometown-hills.png` | hometown_hills | 乡镇山树 |
 | `scene-prep-desk.png` | prep_desk / hometown_night | 高三夜读 |
