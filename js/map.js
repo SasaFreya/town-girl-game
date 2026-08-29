@@ -15,7 +15,7 @@ const NODES = [
     title: "First Exam",
     tag: "HER FIRST EXAM",
     icon: "📝",
-    desc: "每一次第一次都值得被温柔对待。唱砸也继续进场。",
+    desc: "考前紧张，哼两句壮胆。唱砸也继续进场。",
     x: 48,
     y: 66,
     state: "current",

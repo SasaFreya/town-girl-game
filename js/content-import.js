@@ -30,7 +30,7 @@ export const EXAMPLE_PACK = {
   version: 1,
   type: "mixed",
   title: "示例 · 深夜歌单",
-  author: "城漂",
+  author: "Town Girl Game",
   songs: [
     {
       id: "song-metro-3am",

@@ -33,7 +33,7 @@ document.getElementById("home-scene").src = SCENES[sceneKey] || SCENES.cafe_warm
 
 document.getElementById("home-name").textContent = profile.name || "你";
 document.getElementById("home-city").textContent = cityName(profile.city) || "城里";
-document.getElementById("home-traits").textContent = traitNames(profile.traits).join(" · ") || "城漂";
+document.getElementById("home-traits").textContent = traitNames(profile.traits).join(" · ") || "多面成长";
 
 const daily = runDailyTick(profile);
 profile = loadProfile();

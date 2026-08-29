@@ -92,8 +92,28 @@
       "source": "assets/generated/props/tripo/prop_pine_soft.png",
       "task_id": "f0f27e7e-54c1-46bf-bbb0-d9ad8b8c18f2",
       "credits": 40.0
+    },
+    {
+      "id": "prop_bush.glb",
+      "task_id": "4b34ede6-b043-430a-9631-d354b4c8a0b2",
+      "credits": 30.0
+    },
+    {
+      "id": "prop_bench.glb",
+      "task_id": "5d3b44f4-0293-4d2a-a527-dcfc470d8d13",
+      "credits": 30.0
+    },
+    {
+      "id": "prop_dome.glb",
+      "task_id": "66e51bda-4224-4047-b06e-528b55e9687f",
+      "credits": 30.0
+    },
+    {
+      "id": "prop_lamp.glb",
+      "task_id": "550b53eb-17d4-4bce-bd9a-0a3ba7fc5440",
+      "credits": 30.0
     }
   ],
-  "updated_at": "2026-08-29T20:10:22Z",
+  "updated_at": "2026-08-29T21:28:28Z",
   "balance_remaining": 2840
 }
