@@ -1,7 +1,7 @@
 ---
 name: town-girl-cozy-asset-gen
 description: >-
-  Deconstructs and regenerates Town Girl (城漂) cozy Pastel / Low Poly narrative
+  Deconstructs and regenerates Town Girl Game cozy Pastel / Low Poly narrative
   scenes, music-level prop turnaround sheets, and multi-view protagonist sheets
   for Tripo. Use when the user asks to generate scene art, prop breakdowns,
   character turnarounds, Tripo reference sheets, or to apply the project's
@@ -9,7 +9,7 @@ description: >-
   Melody Miles form).
 ---
 
-# 城漂 · 治愈 Low Poly 资产生图 Skill
+# Town Girl Game · 治愈 Low Poly 资产生图 Skill
 
 ## 何时使用
 

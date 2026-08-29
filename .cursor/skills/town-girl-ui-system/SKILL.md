@@ -1,12 +1,12 @@
 ---
 name: town-girl-ui-system
 description: >-
-  Enforces Town Girl (城漂) interaction and visual rules when fixing UI alignment,
+  Enforces Town Girl Game interaction and visual rules when fixing UI alignment,
   button feedback, 3D room click/E-key interact, music-level HUD, karaoke flow,
   or brand colors (coral/mint/cream). Use with docs/交互与视觉参考.md and css/design-tokens.css.
 ---
 
-# 城漂 · UI / 交互系统 Skill
+# Town Girl Game · UI / 交互系统 Skill
 
 ## 何时用
 

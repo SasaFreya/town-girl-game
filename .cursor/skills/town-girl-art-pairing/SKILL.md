@@ -1,13 +1,13 @@
 ---
 name: town-girl-art-pairing
 description: >-
-  Mandatory gate before any art, asset, UI frame, or Tripo change in Town Girl.
+  Mandatory gate before any art, asset, UI frame, or Tripo change in Town Girl Game.
   Points to the single source of truth for page-to-asset pairing, layer rules,
   and acceptance checklist. Use when modifying scenes, characters, music-level
   visuals, ui-frames, or generated assets.
 ---
 
-# 城漂 · 美术配图门禁 Skill
+# Town Girl Game · 美术配图门禁 Skill
 
 ## 规则
 

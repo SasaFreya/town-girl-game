@@ -112,8 +112,23 @@
       "id": "prop_lamp.glb",
       "task_id": "550b53eb-17d4-4bce-bd9a-0a3ba7fc5440",
       "credits": 30.0
+    },
+    {
+      "id": "prop_donut_house.glb",
+      "task_id": "34d05560-b99b-4fac-808b-39c03ea52429",
+      "credits": 30.0
+    },
+    {
+      "id": "prop_tower.glb",
+      "task_id": "dc69dae2-df12-41ef-b129-3d30b88e37b4",
+      "credits": 30.0
+    },
+    {
+      "id": "prop_donut_sculpt.glb",
+      "task_id": "09e7a8ec-baac-45c1-9f37-47211115716a",
+      "credits": 30.0
     }
   ],
-  "updated_at": "2026-08-29T21:28:28Z",
+  "updated_at": "2026-08-29T22:03:36Z",
   "balance_remaining": 2840
 }

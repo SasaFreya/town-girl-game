@@ -1,12 +1,12 @@
 ---
 name: town-girl-story-branch
 description: >-
-  Writes multi-tone story beats for 城漂: bitter / sweet / thrill versions
+  Writes multi-tone story beats for Town Girl Game: bitter / sweet / thrill versions
   of a chapter, plus flag wiring. Use when user asks for thicker narrative,
   考研/恋爱分支文案, S/A/B/C singing aftermath, or town-girl-story-branch.
 ---
 
-# 城漂 · 剧情分支加厚 Skill
+# Town Girl Game · 剧情分支加厚 Skill
 
 ## 何时用
 

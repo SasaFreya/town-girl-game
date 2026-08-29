@@ -1,5 +1,5 @@
 import { loadProfile, hasProfile, isCompanionMode, cityName } from "./profile.js?v=17";
-import { composeLetter } from "./letter.js";
+import { composeLetter } from "./letter.js?v=1";
 import { letterScene } from "./story-visuals.js";
 import { mountLetterDance } from "./letter-dance.js?v=23";
 import { completeStorySeason, startNewLifeSeason } from "./growth-engine.js";

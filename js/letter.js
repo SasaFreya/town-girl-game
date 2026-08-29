@@ -32,7 +32,7 @@ const ENDING_META = {
   letter_self_still: { title: "写给自己", tone: "还在" },
   letter_parents_distance: { title: "写给家人", tone: "距离" },
   letter_parents_enough: { title: "写给家人", tone: "够不够好" },
-  letter_lover_city: { title: "写给他", tone: "同行" },
+  letter_lover_city: { title: "写给自己", tone: "同行" },
   letter_friends_noise: { title: "写给朋友们", tone: "热闹与空洞" },
   letter_self_overtime: { title: "写给自己", tone: "深夜" },
 };
@@ -56,7 +56,7 @@ export function composeLetter(p) {
     letter_self_still: "没过的那次也算数。你哭过，也还在路上——这就够写进信里。",
     letter_parents_distance: "我回家待一阵，不是认输，是把气补上。",
     letter_parents_enough: "我拿到了「像样」的东西。可我仍想问：我够好了吗？",
-    letter_lover_city: "若你也还在，我们就在这座城里，慢慢把日子过成样子。",
+    letter_lover_city: "爱情还在，我也还在——在这座城里，慢慢把日子过成自己的样子。",
     letter_friends_noise: "酒散了。我想念你们，也想念不需要热闹的自己。",
     letter_self_overtime: "封版、复盘、口径——我交过大厂的夜。也学会了：有些数好看，人不必一直好看。",
   };
