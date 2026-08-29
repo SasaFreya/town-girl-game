@@ -1,5 +1,7 @@
 # Town Girl Game
 
+![Town Girl Game — 茶壶小屋封面](assets/generated/scenes/scene-cover-github.png)
+
 > **Her town, her game, her way.**
 >
 > *从故乡到一线，用一首歌壮胆，用一封信收束。*

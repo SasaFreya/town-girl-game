@@ -4,46 +4,46 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
   <meta name="screen-orientation" content="landscape" />
-  <title>小镇女孩在城漂 · Town Girl Game</title>
+  <title>Town Girl Game</title>
   <link rel="stylesheet" href="css/landscape.css" />
   <link rel="stylesheet" href="css/game-art.css" />
+  <link rel="stylesheet" href="css/cover.css?v=7" />
   <link rel="stylesheet" href="css/design-tokens.css?v=2" />
   <link rel="stylesheet" href="css/visual-system.css?v=8" />
   <link rel="stylesheet" href="css/ui-frames.css?v=3" />
-  <link rel="stylesheet" href="css/cover.css?v=6" />
 </head>
 <body>
   <div class="game-shell">
     <div class="game-stage">
-      <main class="art-page cover-page">
-        <!-- 用户定稿封面：标题与「进入游戏」按钮已烘焙在图内 -->
-        <div class="art-scene cover-bg" data-mood="warm">
-          <img
-            id="cover-scene"
-            src="assets/generated/scenes/scene-cover-title.png?v=10"
-            alt="小镇女孩在城漂 · 封面"
-          />
+      <main class="art-page cover-page cozy-page">
+        <div class="art-scene cover-bg" data-mood="warm" aria-hidden="true">
+          <img id="cover-scene" src="assets/generated/scenes/scene-cover-title.png?v=11" alt="" />
+          <div class="art-vignette"></div>
+          <div class="art-grain"></div>
         </div>
 
-        <div class="cover-hotspots">
-          <a
-            class="cover-start-hit"
-            id="btn-start"
-            href="create.html"
-            aria-label="进入游戏"
-          >进入游戏</a>
+        <figure class="art-actor art-actor--cover">
+          <img id="cover-char-img" src="assets/generated/character/char-girl-vn-cutout.png?v=7" alt="主角" />
+        </figure>
+
+        <div class="cover-ui art-ui">
+          <div class="cover-panel art-panel pop-in">
+            <p class="art-eyebrow">A life of firsts · Town Girl Game</p>
+            <h1 class="art-title"></h1>
+            <p class="art-tagline">Her town, her game, her way.</p>
+            <p class="art-sub">从高三备考出发 · 广州 / 深圳 / 北京 · 多面性格 · 不同的家 · 不同的信</p>
+            <div class="art-actions">
+              <a class="btn-game primary" id="btn-start" href="create.html">开始游戏</a>
+              <a class="btn-game ghost hidden" id="btn-continue" href="play.html">继续旅程</a>
+              <a class="btn-game primary hidden" id="btn-home" href="home.html">回城里</a>
+            </div>
+          </div>
+          <a class="btn-game subtle dev-link" href="hub.html">开发枢纽</a>
         </div>
-
-        <nav class="cover-resume hidden" id="cover-resume" aria-label="继续游戏">
-          <a class="cover-resume-link hidden" id="btn-continue" href="play.html">继续旅程</a>
-          <a class="cover-resume-link hidden" id="btn-home" href="home.html">回城里</a>
-        </nav>
-
-        <a class="cover-dev-link" href="hub.html">开发枢纽</a>
       </main>
     </div>
   </div>
   <script src="js/asset-fallback.js?v=7"></script>
-  <script type="module" src="js/cover.js?v=4"></script>
+  <script type="module" src="js/cover.js?v=5"></script>
 </body>
 </html>

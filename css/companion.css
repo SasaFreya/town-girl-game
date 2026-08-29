@@ -80,6 +80,24 @@
   flex-shrink: 0;
 }
 
+/* 滚动区内各块不随 flex 被压扁（否则面板叠字） */
+.companion-ui--scroll > .companion-panel,
+.companion-ui--scroll > #daily-event-wrap,
+.companion-ui--scroll > #weekly-panel,
+.companion-ui--scroll > .companion-grid {
+  flex-shrink: 0;
+}
+
+.companion-panel > h2,
+.companion-panel > h3,
+.companion-panel > p,
+.companion-panel > ul,
+.companion-panel > div,
+.companion-panel > .import-row {
+  position: relative;
+  z-index: 1;
+}
+
 /* ── 双列内容区 ── */
 .companion-grid {
   display: grid;
@@ -91,7 +109,6 @@
 .companion-panel {
   display: flex;
   flex-direction: column;
-  min-height: 0;
   min-width: 0;
 }
 

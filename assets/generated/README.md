@@ -43,7 +43,8 @@ no text no watermark, 16:9 widescreen full bleed
 
 | 文件 | 场景 ID | 用途 |
 |------|---------|------|
-| `scene-cover-title.png` | cover_title | **封面（用户定稿）** · 茶壶小屋森林 · 标题「小镇女孩在城漂」+ 像素「进入游戏」已烘焙 · 1024×682 · 2026-08-30 |
+| `scene-cover-title.png` | cover_title | **游戏内封面** · AI 粉彩城景 · 叠加标题面板 + 立绘 · 1920×1080 · 2026-08-30 |
+| `scene-cover-github.png` | — | **仓库 / 社交封面** · 用户定稿茶壶小屋 · 标题与 CTA 已烘焙 · 1024×682 |
 | `scene-childhood-home.png` | childhood_home | **创角** · 童年院落 |
 | `scene-hometown-hills.png` | hometown_hills | 乡镇山树 |
 | `scene-prep-desk.png` | prep_desk / hometown_night | 高三夜读 |
@@ -76,7 +77,7 @@ no text no watermark, 16:9 widescreen full bleed
 
 | 页面 | 默认场景 | UI 框体 |
 |------|----------|---------|
-| cover.html | cover_title | 无框体 · 全幅图 + 热区 CTA |
+| cover.html | cover_title | panel + 立绘 + 打字机标题 |
 | create.html | childhood_home | panel |
 | play.html | 按台词/章节 | dialog |
 | home.html | cafe_warm | panel |
