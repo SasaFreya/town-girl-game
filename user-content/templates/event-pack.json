@@ -1,0 +1,25 @@
+{
+  "packId": "user_001_stories",
+  "version": 1,
+  "type": "events",
+  "title": "我的小故事",
+  "events": [
+    {
+      "eventId": "event_custom_001",
+      "title": "地铁上遇到猫",
+      "trigger": {
+        "stage": "companion",
+        "probability": 0.15,
+        "stats": { "mindset": "<50" }
+      },
+      "dialogues": [
+        { "speaker": "narrator", "text": "地铁门快关的时候，一只橘猫窜了进来。" },
+        { "speaker": "player", "text": "（惊讶）这猫…？" }
+      ],
+      "choices": [
+        { "text": "抱它去下一站找主人", "effects": { "mindset": 10 }, "flags": { "saved_cat": true } },
+        { "text": "假装没看见", "effects": { "mindset": -3 } }
+      ]
+    }
+  ]
+}

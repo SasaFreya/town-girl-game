@@ -1,0 +1,180 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Town Girl Content Pack",
+  "description": "用户/官方/Agent 内容包 · songs / events / dances / characters / mixed",
+  "type": "object",
+  "required": ["packId", "title"],
+  "properties": {
+    "packId": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+    "version": { "type": "integer", "minimum": 1 },
+    "type": {
+      "type": "string",
+      "enum": ["songs", "events", "dances", "characters", "mixed", "beats"]
+    },
+    "title": { "type": "string" },
+    "author": { "type": "string" },
+    "songs": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/song" }
+    },
+    "events": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/event" }
+    },
+    "characters": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/character" }
+    },
+    "character": { "$ref": "#/definitions/character" },
+    "dances": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/dance" }
+    },
+    "danceType": { "type": "string" },
+    "storyBeats": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/storyBeat" }
+    }
+  },
+  "definitions": {
+    "song": {
+      "type": "object",
+      "required": ["id", "title", "scene"],
+      "properties": {
+        "id": { "type": "string" },
+        "songId": { "type": "string" },
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "scene": { "type": "string" },
+        "slot": { "type": "string" },
+        "unlock": { "type": "string" },
+        "unlockCondition": { "type": "object" },
+        "intro": { "type": "string" },
+        "mood": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "lyrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "time": { "type": "number" },
+              "text": { "type": "string" }
+            }
+          }
+        },
+        "coverImage": { "type": "string" }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": ["title"],
+      "properties": {
+        "eventId": { "type": "string" },
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "trigger": { "$ref": "#/definitions/condition" },
+        "condition": { "$ref": "#/definitions/condition" },
+        "dialogues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "speaker": { "type": "string" },
+              "who": { "type": "string" },
+              "text": { "type": "string" }
+            }
+          }
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": { "type": "string" },
+              "effects": { "type": "object" },
+              "flags": { "type": "object" }
+            }
+          }
+        }
+      }
+    },
+    "character": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "avatar": { "type": "string" },
+        "palette": {
+          "type": "object",
+          "properties": {
+            "ink": { "type": "string" },
+            "accent": { "type": "string" },
+            "hair": { "type": "string" }
+          }
+        },
+        "joinDanceCondition": { "$ref": "#/definitions/condition" },
+        "dancePosition": { "type": "string", "enum": ["left", "right", "center"] },
+        "spriteSheet": { "type": "string" }
+      }
+    },
+    "dance": {
+      "type": "object",
+      "properties": {
+        "danceType": { "type": "string" },
+        "sprites": {
+          "type": "object",
+          "properties": {
+            "awkward": { "type": "string" },
+            "graceful": { "type": "string" }
+          }
+        },
+        "framesPerVersion": { "type": "integer" },
+        "unlockCondition": { "$ref": "#/definitions/condition" }
+      }
+    },
+    "storyBeat": {
+      "type": "object",
+      "required": ["id", "trigger", "lines"],
+      "properties": {
+        "id": { "type": "string" },
+        "trigger": {
+          "type": "object",
+          "properties": {
+            "afterSong": { "type": "string" },
+            "minGrade": { "type": "string" },
+            "onHome": { "type": "boolean" },
+            "daily": { "type": "boolean" },
+            "onImport": { "type": "boolean" }
+          }
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text"],
+            "properties": {
+              "who": { "type": "string" },
+              "text": { "type": "string" },
+              "scene": { "type": "string" }
+            }
+          }
+        },
+        "effects": { "type": "object" }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "properties": {
+        "flags": { "type": "object" },
+        "stats": { "type": "object" },
+        "history": { "type": "number" },
+        "season": { "type": "string" },
+        "mode": { "type": "string" },
+        "city": { "type": "string" },
+        "stage": { "type": "string" },
+        "probability": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

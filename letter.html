@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="landscape-app">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>一封信 · 城漂</title>
+  <link rel="stylesheet" href="css/landscape.css" />
+  <link rel="stylesheet" href="css/game-art.css" />
+  <link rel="stylesheet" href="css/letter.css?v=6" />
+  <link rel="stylesheet" href="css/design-tokens.css?v=3" />
+  <link rel="stylesheet" href="css/visual-system.css?v=7" />
+  <link rel="stylesheet" href="css/ui-frames.css?v=5" />
+</head>
+<body>
+  <div class="game-shell">
+    <div class="game-stage">
+      <main class="art-page letter-page cozy-page">
+        <div class="art-scene" data-mood="warm" aria-hidden="true">
+          <img id="letter-scene" src="assets/generated/scenes/scene-hometown-hills.png?v=4" alt="" />
+          <div class="art-vignette"></div>
+          <div class="art-grain"></div>
+        </div>
+
+        <div class="letter-ui art-ui">
+          <p class="letter-eyebrow art-eyebrow" id="ending-title">结局</p>
+          <div class="letter-layout">
+            <aside class="dance-panel">
+              <p class="dance-kicker" id="dance-style">独舞</p>
+              <div class="dance-canvas-wrap" id="dance-canvas-wrap">
+              </div>
+              <p class="dance-phase" id="dance-phase">只有你 · 第一次踮脚</p>
+              <a class="btn-game subtle dance-full-link" href="dance-ending.html">全屏观看独舞 →</a>
+            </aside>
+
+            <div class="letter-column">
+              <article class="paper art-panel">
+                <header class="paper-header">
+                  <h2 class="paper-title" id="paper-title">写给自己</h2>
+                </header>
+                <div class="paper-body">
+                  <pre id="body"></pre>
+                </div>
+                <footer class="paper-footer">
+                  <div class="letter-actions">
+                    <a class="btn-game primary" id="btn-home" href="home.html">回城里继续</a>
+                    <button type="button" class="btn-game ghost" id="btn-new-season">开新人生季</button>
+                    <button type="button" class="btn-game subtle" id="btn-reset">清空档案重来</button>
+                  </div>
+                </footer>
+              </article>
+              <p class="letter-sub art-sub" id="letter-sub">这一季的故事收束了，城里的歌还在。</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/asset-fallback.js?v=7"></script>
+  <script type="module" src="js/letter-page.js?v=23"></script>
+  <script>
+    setTimeout(function () {
+      var w = document.getElementById("dance-canvas-wrap");
+      if (w && !w.querySelector("canvas")) {
+        w.innerHTML =
+          '<p style="color:#f5d5cb;padding:12px;font-size:12px;line-height:1.5">独舞未加载，请<a href="letter.html?v=' +
+          Date.now() +
+          '" style="color:#fdf8f0">点此刷新</a></p>';
+      }
+    }, 2000);
+  </script>
+</body>
+</html>

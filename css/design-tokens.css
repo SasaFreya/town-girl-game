@@ -1,0 +1,392 @@
+/**
+ * 城漂 · 设计令牌 & 布局工具类
+ * 品牌规范唯一来源 — 其他 CSS 通过 var() 引用
+ */
+
+:root {
+  /* ── 品牌色 ── */
+  --color-coral: #f4a698;
+  --color-coral-soft: #f8c4bb;
+  --color-mint: #a8d5ba;
+  --color-bg-cream: #fdf8f0;
+  --color-card-white: #ffffff;
+  --color-text-primary: #2d2d2d;
+  --color-text-secondary: #8a8a8a;
+  --color-disabled: #e8e8e8;
+
+  /* ── 圆角 & 阴影 ── */
+  --radius-lg: 16px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-btn: 0 3px 10px rgba(244, 166, 152, 0.35);
+
+  /* ── 8px 间距网格 ── */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+
+  /* ── 排版刻度 ── */
+  --font-display: 28px;
+  --font-title: 20px;
+  --font-body: 16px;
+  --font-caption: 12px;
+  --font-number: 32px;
+
+  --line-height-tight: 1.25;
+  --line-height-body: 1.6;
+  --line-height-loose: 1.8;
+
+  /* ── 框体 ── */
+  --frame-padding: 20px;
+  --frame-inset: 6px;
+
+  /* ── 布局宽度 ── */
+  --layout-max: 920px;
+  --layout-gutter: var(--space-2);
+
+  /* ── 桥接旧变量（visual-system / game-art 兼容） ── */
+  --primary: var(--color-coral);
+  --primary-soft: var(--color-coral-soft);
+  --text-main: var(--color-text-primary);
+  --text-dim: var(--color-text-secondary);
+  --bg-deep: var(--color-bg-cream);
+  --bg-card: var(--color-card-white);
+  --bg-card-soft: var(--color-bg-cream);
+  --bg-input: var(--color-disabled);
+  --line: rgba(45, 45, 45, 0.08);
+  --line-strong: rgba(45, 45, 45, 0.14);
+  --radius-md: var(--radius-sm);
+  --shadow-card-legacy: var(--shadow-card);
+  --pastel-cream: var(--color-bg-cream);
+  --pastel-ink: var(--color-text-primary);
+  --pastel-muted: var(--color-text-secondary);
+  --pastel-coral: var(--color-coral);
+  --pastel-blush: var(--color-coral-soft);
+  --pastel-panel: var(--color-card-white);
+  --pastel-shadow: var(--shadow-card);
+  --ink: var(--color-text-primary);
+  --muted: var(--color-text-secondary);
+  --accent: var(--color-coral);
+  --cream: var(--color-bg-cream);
+  --coral: var(--color-coral);
+}
+
+/* ══════════════════════════════════════
+   排版工具类
+   ══════════════════════════════════════ */
+
+.type-display {
+  font-size: var(--font-display);
+  font-weight: 600;
+  line-height: var(--line-height-tight);
+  letter-spacing: 0.04em;
+  color: var(--color-text-primary);
+}
+
+.type-title {
+  font-size: var(--font-title);
+  font-weight: 600;
+  line-height: var(--line-height-tight);
+  color: var(--color-text-primary);
+}
+
+.type-body {
+  font-size: var(--font-body);
+  font-weight: 400;
+  line-height: var(--line-height-body);
+  color: var(--color-text-primary);
+}
+
+.type-caption {
+  font-size: var(--font-caption);
+  font-weight: 400;
+  line-height: var(--line-height-body);
+  color: var(--color-text-secondary);
+}
+
+.type-number {
+  font-size: var(--font-number);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-coral);
+}
+
+/* ══════════════════════════════════════
+   布局区域 · flex / grid 容器
+   ══════════════════════════════════════ */
+
+.app-layout {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  max-width: var(--layout-max);
+  width: 100%;
+  margin: 0 auto;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.app-layout--scroll {
+  overflow-y: auto;
+  justify-content: flex-start;
+  padding-bottom: var(--space-4);
+}
+
+.app-layout__header {
+  flex-shrink: 0;
+}
+
+.app-layout__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.app-layout__main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.app-layout__grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+@media (max-width: 720px) {
+  .app-layout__grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 卡片内统计网格 */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-1);
+}
+
+@media (max-width: 720px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.stat-grid__item {
+  background: var(--color-bg-cream);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-1);
+  text-align: center;
+}
+
+.stat-grid__item strong {
+  display: block;
+  font-size: var(--font-number);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-coral);
+}
+
+.stat-grid__item span {
+  display: block;
+  font-size: var(--font-caption);
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+/* 歌单网格 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-1);
+}
+
+/* 白色卡片（无框体 SVG 时使用） */
+.card-surface {
+  background: var(--color-card-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--frame-padding);
+  color: var(--color-text-primary);
+}
+
+/* 陪伴页 · 奶油底 */
+.cozy-page {
+  background: var(--color-bg-cream);
+  color: var(--color-text-primary);
+}
+
+.cozy-page .art-scene::before {
+  background: rgba(253, 248, 240, 0.72) !important;
+}
+
+.cozy-page .art-scene::after {
+  background: radial-gradient(circle at center, transparent 50%, rgba(253, 248, 240, 0.4) 100%) !important;
+}
+
+.cozy-page .art-vignette {
+  background:
+    linear-gradient(90deg, rgba(253, 248, 240, 0.5) 0%, transparent 30%, transparent 70%, rgba(253, 248, 240, 0.35) 100%),
+    linear-gradient(0deg, rgba(253, 248, 240, 0.45) 0%, transparent 40%, rgba(253, 248, 240, 0.15) 100%) !important;
+}
+
+/* ══════════════════════════════════════
+   按钮手感 · game-feel tokens
+   ══════════════════════════════════════ */
+
+:root {
+  --btn-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --btn-transition: transform 0.22s var(--btn-ease), box-shadow 0.22s var(--btn-ease),
+    background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  --btn-glow-primary: 0 6px 20px rgba(244, 166, 152, 0.45);
+  --btn-glow-primary-hover: 0 8px 28px rgba(244, 166, 152, 0.55);
+  --btn-active-inset: inset 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  70% {
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pop-in {
+  animation: popIn 0.42s var(--btn-ease) both;
+}
+
+/* 主按钮 · 珊瑚 glow */
+.btn-primary,
+.btn.primary,
+.btn-game.primary,
+.btn-game.create-submit,
+.start-sing.btn-game,
+.result-btn.btn-game,
+#bubble-next,
+.byo-dismiss,
+button.primary,
+a.btn.primary,
+a.btn-game.primary {
+  transition: var(--btn-transition) !important;
+  transform-origin: center center;
+}
+
+.btn-primary:hover,
+.btn.primary:hover,
+.btn-game.primary:hover,
+.btn-game.create-submit:hover,
+.start-sing.btn-game:hover,
+.result-btn.btn-game:hover,
+#bubble-next:hover,
+.byo-dismiss:hover,
+button.primary:hover,
+a.btn.primary:hover,
+a.btn-game.primary:hover {
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: var(--btn-glow-primary-hover) !important;
+}
+
+.btn-primary:active,
+.btn.primary:active,
+.btn-game.primary:active,
+.btn-game.create-submit:active,
+.start-sing.btn-game:active,
+.result-btn.btn-game:active,
+#bubble-next:active,
+.byo-dismiss:active,
+button.primary:active,
+a.btn.primary:active,
+a.btn-game.primary:active {
+  transform: scale(0.92) !important;
+  box-shadow: var(--btn-active-inset), var(--btn-glow-primary) !important;
+}
+
+/* 次级 / ghost */
+.btn-secondary,
+.btn-secondary.btn-game,
+.btn-ghost,
+.btn.ghost,
+.btn-game.ghost,
+a.btn.ghost,
+a.btn-game.ghost,
+.dance-actions .btn,
+.dance-actions a.btn {
+  transition: var(--btn-transition) !important;
+  transform-origin: center center;
+}
+
+.btn-secondary:hover,
+.btn-secondary.btn-game:hover,
+.btn-ghost:hover,
+.btn.ghost:hover,
+.btn-game.ghost:hover,
+.dance-actions .btn:hover,
+a.btn.ghost:hover {
+  transform: translateY(-2px) scale(1.02) !important;
+}
+
+.btn-secondary:active,
+.btn-secondary.btn-game:active,
+.btn-ghost:active,
+.btn.ghost:active,
+.btn-game.ghost:active,
+.dance-actions .btn:active,
+a.btn.ghost:active {
+  transform: scale(0.92) !important;
+  box-shadow: var(--btn-active-inset) !important;
+}
+
+/* subtle / 导航 pill */
+.btn-game.subtle,
+.btn.subtle,
+a.btn-game.subtle,
+.art-back,
+.back,
+.nav-links a {
+  transition: var(--btn-transition) !important;
+}
+
+.btn-game.subtle:active,
+.back:active,
+.art-back:active,
+.nav-links a:active {
+  transform: scale(0.92) !important;
+}
+
+/* 通用 game 按钮 */
+.btn-game {
+  transition: var(--btn-transition) !important;
+}
+
+.btn-game:active {
+  transform: scale(0.92) !important;
+  box-shadow: var(--btn-active-inset) !important;
+}
+
+.btn-game:focus-visible,
+.btn-primary:focus-visible,
+.btn-ghost:focus-visible,
+button:focus-visible,
+a.btn:focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 2px;
+}

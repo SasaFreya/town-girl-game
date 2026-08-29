@@ -1,0 +1,15 @@
+{
+  "packId": "user_001_friend",
+  "version": 1,
+  "type": "characters",
+  "title": "我的室友",
+  "characters": [
+    {
+      "id": "my_roommate",
+      "name": "阿珍",
+      "palette": { "ink": "#f5d5cb", "accent": "#e07a5f", "hair": "short" },
+      "joinDanceCondition": { "history": 3 },
+      "dancePosition": "right"
+    }
+  ]
+}

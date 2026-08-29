@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="landscape-app">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>结局独舞 · 城漂</title>
+  <link rel="stylesheet" href="css/landscape.css" />
+  <link rel="stylesheet" href="css/game-art.css" />
+  <link rel="stylesheet" href="css/ending-dance.css" />
+  <link rel="stylesheet" href="css/letter.css" />
+  <link rel="stylesheet" href="css/visual-system.css?v=4" />
+  <style>
+    .dance-ending-page { position: absolute; inset: 0; background: #1a2220; }
+    #dance-stage-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      min-height: 200px;
+    }
+    #dance-stage-wrap .letter-dance-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .dance-ui { z-index: 2; }
+    .dance-actions { z-index: 3; }
+  </style>
+</head>
+<body>
+  <div class="game-shell">
+    <div class="game-stage">
+      <main class="dance-ending-page">
+        <div id="dance-stage-wrap" aria-live="polite"></div>
+
+        <div class="dance-ui">
+          <p class="eyebrow" id="dance-kicker">Ending · 精灵序列动画</p>
+          <h1 id="dance-title">独舞 → 群舞</h1>
+          <p class="phase" id="dance-phase">只有你 · 第一次踮脚</p>
+          <p class="hint" id="dance-cast"></p>
+        </div>
+
+        <nav class="dance-actions">
+          <a class="btn" href="letter.html">← 那封信</a>
+          <a class="btn" href="home.html">回城里</a>
+        </nav>
+      </main>
+    </div>
+  </div>
+  <p class="landscape-hint">16:9 · 帧动画独舞 · 可换 AI 精灵图</p>
+  <script src="js/asset-fallback.js?v=2"></script>
+  <script type="module" src="js/dance-ending-page.js?v=22"></script>
+  <script>
+    setTimeout(function () {
+      var w = document.getElementById("dance-stage-wrap");
+      if (w && !w.querySelector("canvas")) {
+        w.innerHTML =
+          '<p style="color:#f5d5cb;padding:16px;font-size:13px;line-height:1.5">独舞未加载，请<a href="dance-ending.html?v=' +
+          Date.now() +
+          '" style="color:#fdf8f0">点此刷新</a>（或 Cmd+Shift+R）</p>';
+      }
+    }, 2000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" preserveAspectRatio="none">
+  <defs>
+    <filter id="paperGrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="8" result="noise"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.04"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#D4C4B0" flood-opacity="0.45"/>
+    </filter>
+    <linearGradient id="creamFill" x1="0" y1="0" x2="0.15" y2="1">
+      <stop offset="0" stop-color="#FDF8F0"/>
+      <stop offset="1" stop-color="#F5EDE3"/>
+    </linearGradient>
+  </defs>
+  <!-- 9-slice fill center -->
+  <rect x="20" y="16" width="360" height="108" fill="url(#creamFill)"/>
+  <!-- outer hand-drawn border -->
+  <path d="M 22 18 Q 200 12 378 18 Q 386 72 378 118 Q 200 128 22 118 Q 14 72 22 18 Z"
+        fill="none" stroke="#F4A698" stroke-width="3.5" stroke-linejoin="round" filter="url(#softShadow)"/>
+  <!-- inner mint accent line -->
+  <path d="M 28 24 Q 200 20 372 24 Q 378 72 372 112 Q 200 118 28 112 Q 22 72 28 24 Z"
+        fill="none" stroke="#A8D5BA" stroke-width="1.2" stroke-opacity="0.65"/>
+  <!-- corner flourishes -->
+  <circle cx="32" cy="28" r="4" fill="#A8D5BA" opacity="0.55"/>
+  <circle cx="368" cy="28" r="4" fill="#A8D5BA" opacity="0.55"/>
+  <circle cx="32" cy="108" r="3" fill="#F4A698" opacity="0.4"/>
+  <circle cx="368" cy="108" r="3" fill="#F4A698" opacity="0.4"/>
+  <!-- speech tail -->
+  <path d="M 36 124 L 22 148 L 52 118 Z" fill="#F5EDE3" stroke="#F4A698" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 38 126 L 28 140 L 48 122 Z" fill="#A8D5BA" opacity="0.35"/>
+  <!-- paper grain overlay -->
+  <rect x="20" y="16" width="360" height="132" filter="url(#paperGrain)" opacity="0.6"/>
+</svg>

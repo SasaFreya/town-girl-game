@@ -1,0 +1,19 @@
+{
+  "packs": [
+    {
+      "packId": "official-spring-daily",
+      "path": "spring-daily/manifest.json",
+      "title": "官方 · 春日日常"
+    },
+    {
+      "packId": "official-weekend-events",
+      "path": "events/weekend-events.json",
+      "title": "官方 · 周末体验"
+    },
+    {
+      "packId": "official-weekend-life",
+      "path": "weekend-life/manifest.json",
+      "title": "官方 · 周末生活"
+    }
+  ]
+}

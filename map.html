@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>人生节点地图 · 城漂</title>
+  <link rel="stylesheet" href="css/map.css" />
+  <link rel="stylesheet" href="css/visual-system.css?v=3" />
+  <link rel="stylesheet" href="css/ui-frames.css?v=3" />
+</head>
+<body>
+  <div class="map-app">
+    <header class="map-header">
+      <a class="back" href="hub.html">← 枢纽</a>
+      <p class="eyebrow">Life Path · Her Firsts</p>
+      <h1>人生节点</h1>
+      <p class="sub">EVERY FIRST TIME DESERVES CONFIDENCE. 点节点看简介；可进剧情门扉或音乐关卡。</p>
+    </header>
+
+    <div class="map-stage" id="map-stage">
+      <svg class="path-svg" id="path-svg" aria-hidden="true"></svg>
+      <div class="nodes" id="nodes"></div>
+      <div class="walker" id="walker" title="你"></div>
+    </div>
+
+    <aside class="panel" id="detail">
+      <p class="tag" id="d-tag">—</p>
+      <h2 id="d-title">选择一个节点</h2>
+      <p id="d-desc" class="desc">地图上的圆角卡片是你的人生站台。</p>
+      <div class="actions">
+        <a class="btn ghost" id="d-story" href="story.html">剧情门扉</a>
+        <a class="btn ghost" id="d-scene" href="scene.html">过场场景</a>
+        <a class="btn primary" id="d-play" href="music-level.html">音乐关卡</a>
+      </div>
+    </aside>
+  </div>
+  <script type="module" src="js/map.js"></script>
+</body>
+</html>

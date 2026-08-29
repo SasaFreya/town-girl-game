@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="landscape-app">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>城里 · 城漂</title>
+  <link rel="stylesheet" href="css/landscape.css" />
+  <link rel="stylesheet" href="css/game-art.css" />
+  <link rel="stylesheet" href="css/companion.css?v=4" />
+  <link rel="stylesheet" href="css/design-tokens.css?v=3" />
+  <link rel="stylesheet" href="css/visual-system.css?v=7" />
+  <link rel="stylesheet" href="css/ui-frames.css?v=4" />
+</head>
+<body>
+  <div class="game-shell">
+    <div class="game-stage">
+      <main class="art-page companion-page cozy-page">
+        <div class="art-scene" data-mood="warm" aria-hidden="true">
+          <img id="home-scene" src="assets/generated/scenes/scene-cafe-warm.png?v=4" alt="" />
+          <div class="art-vignette"></div>
+          <div class="art-grain"></div>
+        </div>
+
+        <figure class="art-actor art-actor--cover">
+          <img src="assets/generated/character/char-girl-vn-cutout.png?v=7" alt="" />
+        </figure>
+
+        <div class="companion-ui art-ui companion-ui--scroll">
+          <header class="companion-header art-panel">
+            <p class="art-eyebrow" id="home-kicker">陪伴模式 · 城里</p>
+            <h1 class="art-title"><span id="home-name">你</span> 在 <span id="home-city">城里</span></h1>
+            <p class="art-sub" id="home-traits">城漂</p>
+            <div class="daily-bar">
+              <p id="daily-greeting">回来就好。</p>
+              <span id="daily-streak">连续 1 天</span>
+            </div>
+            <div class="companion-stats">
+              <div><strong id="stat-season">1</strong><span>人生季</span></div>
+              <div><strong id="stat-sings">0</strong><span>累计开嗓</span></div>
+              <div><strong id="stat-arcs">0</strong><span>故事收束</span></div>
+              <div><strong id="stat-unlocked">2</strong><span>已解锁歌</span></div>
+            </div>
+          </header>
+
+          <div class="companion-actions">
+            <a class="btn-game primary" id="btn-continue-story" href="play.html">继续故事</a>
+            <a class="btn-game primary" id="daily-song-link" href="songs.html">今日推荐</a>
+            <a class="btn-game primary" href="songs.html">歌单 · 开嗓</a>
+            <a class="btn-game ghost" href="import-song.html">导入歌曲</a>
+            <a class="btn-game ghost" href="letter.html">重读那封信</a>
+            <a class="btn-game subtle" href="cover.html">封面</a>
+          </div>
+
+          <section class="companion-panel art-panel" id="daily-event-wrap">
+            <h2 id="daily-event-title">今日小事件</h2>
+            <div id="daily-event"></div>
+          </section>
+          <section class="companion-panel art-panel" id="weekly-panel" hidden>
+            <h2>本周小结</h2>
+            <p id="weekly-text"></p>
+          </section>
+
+          <div class="companion-grid">
+            <section class="companion-panel art-panel">
+              <h2>最近唱过</h2>
+              <ul id="history-list"></ul>
+            </section>
+            <section class="companion-panel art-panel">
+              <h2>生长记录</h2>
+              <div id="growth-summary"></div>
+              <h3 class="sub-head">成就</h3>
+              <ul id="achievement-list" class="achievement-list"></ul>
+            </section>
+          </div>
+
+          <section class="companion-panel art-panel">
+            <h2>导入内容包</h2>
+            <p class="art-sub">歌曲 / 事件 / 舞蹈 / 角色 · JSON 规范见 docs/content-pack-schema.json</p>
+            <div class="import-row">
+              <label class="btn-game ghost">
+                选择 JSON 文件
+                <input type="file" id="btn-import-file" accept=".json,application/json" hidden />
+              </label>
+              <button type="button" class="btn-game subtle" id="btn-import-example">导入完整示例包</button>
+              <a class="btn-game subtle" href="user-content/README.md" target="_blank">模板说明</a>
+            </div>
+            <p id="import-msg"></p>
+            <p id="import-status"></p>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="beat-modal" class="beat-modal" hidden>
+    <div class="beat-modal-inner art-panel">
+      <p class="art-eyebrow">城里的小片段</p>
+      <div id="beat-modal-body"></div>
+      <button type="button" class="btn-game primary" id="beat-modal-close">继续</button>
+    </div>
+  </div>
+  <p id="toast" class="companion-toast" hidden></p>
+  <p class="landscape-hint">16:9 · 陪伴枢纽</p>
+  <script src="js/asset-fallback.js?v=2"></script>
+  <script type="module" src="js/home-page.js"></script>
+</body>
+</html>

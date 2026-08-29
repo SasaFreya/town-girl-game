@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Her Firsts · 剧情章节</title>
+  <link rel="stylesheet" href="css/story.css" />
+  <link rel="stylesheet" href="css/visual-system.css?v=3" />
+  <link rel="stylesheet" href="css/ui-frames.css?v=3" />
+</head>
+<body>
+  <div class="story-app">
+    <header>
+      <a class="back" href="hub.html">← 枢纽</a>
+      <p class="eyebrow">Narrative</p>
+      <h1>HER FIRSTS.</h1>
+      <p class="slogan">EVERY FIRST TIME DESERVES CONFIDENCE.</p>
+    </header>
+
+    <section class="doors" id="doors" aria-label="人生第一次"></section>
+
+    <section class="stage" id="stage">
+      <div class="stage-bg" id="stage-bg"></div>
+      <div class="actors" aria-hidden="true">
+        <div class="actor you" title="你"></div>
+        <div class="actor npc" title="同伴"></div>
+      </div>
+      <div class="bubble" id="bubble">
+        <span class="who" id="who">旁白</span>
+        <p id="line"></p>
+        <div class="choices hidden" id="choices"></div>
+        <button type="button" class="next" id="next">next ▸</button>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="js/story.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "version": 3,
+  "credit": "Ansimuz CC0 clips · jazz sequence AI-generated from user ref",
+  "frameWidth": 39,
+  "frameHeight": 53,
+  "frameCount": 8,
+  "baseFps": 10,
+  "clips": {
+    "balancing": "balancing.png",
+    "hips": "hips.png",
+    "skip": "skip.png",
+    "snap": "snap.png",
+    "slide": "slide.png"
+  },
+  "sequences": {
+    "jazz": {
+      "sheet": "sequences/jazz-dance.png",
+      "frameWidth": 192,
+      "frameHeight": 1024,
+      "frameCount": 8,
+      "baseFps": 8,
+      "segmentFrames": {
+        "warmup": [0, 1],
+        "across": [2, 3],
+        "turn": [4, 5],
+        "finale": [6, 7]
+      }
+    }
+  },
+  "styles": {
+    "ballet": { "awkward": "balancing", "graceful": "slide" },
+    "belly": { "awkward": "balancing", "graceful": "hips" },
+    "zumba": { "awkward": "snap", "graceful": "skip" },
+    "street": { "awkward": "balancing", "graceful": "snap" },
+    "jazz": { "sequence": "jazz" },
+    "hiphop": { "awkward": "snap", "graceful": "skip" }
+  },
+  "friendClips": {
+    "xiaowen": "hips",
+    "ajie": "skip",
+    "wangjie": "balancing",
+    "ake": "snap",
+    "classmate": "slide"
+  }
+}

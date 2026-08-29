@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="landscape-app">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>歌单 · 城漂</title>
+  <link rel="stylesheet" href="css/landscape.css" />
+  <link rel="stylesheet" href="css/game-art.css" />
+  <link rel="stylesheet" href="css/companion.css?v=3" />
+  <link rel="stylesheet" href="css/design-tokens.css?v=2" />
+  <link rel="stylesheet" href="css/visual-system.css?v=6" />
+  <link rel="stylesheet" href="css/ui-frames.css?v=3" />
+</head>
+<body>
+  <div class="game-shell">
+    <div class="game-stage">
+      <main class="art-page companion-page cozy-page">
+        <div class="art-scene" data-mood="night" aria-hidden="true">
+          <img src="assets/generated/scenes/scene-dorm-night.png" alt="" />
+          <div class="art-vignette"></div>
+          <div class="art-grain"></div>
+        </div>
+
+        <div class="companion-ui art-ui">
+          <header class="companion-header art-panel">
+            <p class="art-eyebrow">自备音乐 · 麦克风评分</p>
+            <h1 class="art-title">歌单</h1>
+            <p class="art-sub">解锁的歌会永久留下 · 低分也不卡关</p>
+          </header>
+
+          <div class="companion-actions">
+            <a class="btn-game ghost" href="home.html">← 回城里</a>
+          </div>
+
+          <div id="daily-banner" class="daily-banner"></div>
+
+          <div id="song-grid" class="song-grid"></div>
+
+          <section class="companion-panel art-panel">
+            <h2>全部演唱记录</h2>
+            <div id="history-full"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <p class="landscape-hint">16:9 · 歌单</p>
+  <script src="js/asset-fallback.js?v=2"></script>
+  <script type="module" src="js/songs-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="landscape-app">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>卡拉OK · 城漂</title>
+  <link rel="stylesheet" href="css/landscape.css" />
+  <link rel="stylesheet" href="css/game-art.css" />
+  <link rel="stylesheet" href="css/design-tokens.css?v=3" />
+  <link rel="stylesheet" href="css/visual-system.css?v=7" />
+  <link rel="stylesheet" href="css/ui-frames.css?v=4" />
+  <link rel="stylesheet" href="css/music-level.css?v=16" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="game-shell">
+    <div class="game-stage ml-stage" id="stage">
+      <canvas id="c" aria-label="Melody Miles 跑道场景"></canvas>
+      <div id="hud">
+        <a class="back" href="cover.html">← 封面</a>
+        <a class="back return-play" id="return-play" href="play.html" hidden>回到旅程 →</a>
+
+        <div class="scene-title singing-only" hidden>
+          <h1>哼唱就跑</h1>
+          <p>Melody Miles</p>
+        </div>
+
+        <div class="live-metrics singing-only" id="live-metrics" hidden aria-label="实时评分">
+          <div class="live-metric" data-m="pitch"><span>音准</span><i></i><em data-v>0</em></div>
+          <div class="live-metric" data-m="rhythm"><span>节奏</span><i></i><em data-v>0</em></div>
+          <div class="live-metric" data-m="volume"><span>音量</span><i></i><em data-v>0</em></div>
+          <div class="live-metric" data-m="stability"><span>稳定</span><i></i><em data-v>0</em></div>
+        </div>
+
+        <p class="live-transcript singing-only" id="live-transcript" hidden aria-live="polite"></p>
+
+        <div class="voice-hint singing-only" id="voice-hint" hidden aria-label="开嗓强度">
+          <span class="voice-label">哼唱就跑</span>
+          <div class="voice-track"><i id="voice-fill"></i></div>
+        </div>
+
+        <div class="karaoke-prep ml-prep" id="karaoke-prep">
+          <p class="prep-kicker" id="prep-kicker">人生节点</p>
+          <p class="byo-title" id="prep-title">唱一首歌，释放一下</p>
+          <p class="byo-text" id="prep-text">
+            对着麦克风哼唱或唱歌，角色就会向前跑；静音则停住。
+          </p>
+          <div class="app-hints">
+            <span>🎤 哼唱 / 唱歌 → 向前跑</span>
+            <span>🔇 静音 → 停住</span>
+            <span>⌨️ 无麦克风？按住空格也能跑</span>
+          </div>
+          <div class="prep-actions">
+            <button type="button" class="start-sing btn-game primary" id="start-sing">开始演唱</button>
+            <button type="button" class="demo-sing btn-game ghost" id="demo-sing">先体验一下</button>
+          </div>
+          <p class="prep-error" id="prep-error" hidden role="alert"></p>
+          <p class="prep-note">需 HTTPS 或 localhost · 可随时关麦权限</p>
+        </div>
+
+        <button type="button" class="stop-sing btn-game ghost singing-only" id="stop-sing" hidden>结束演唱</button>
+
+        <div class="result-panel" id="result-panel" hidden>
+          <p class="result-kicker">演唱完成</p>
+          <p class="result-grade" data-grade>—</p>
+          <p class="result-score">总分 <span data-score>0</span></p>
+          <div class="result-metrics">
+            <div class="metric" data-m="pitch"><span>音准</span><i></i><em data-v>0</em></div>
+            <div class="metric" data-m="rhythm"><span>节奏</span><i></i><em data-v>0</em></div>
+            <div class="metric" data-m="volume"><span>音量</span><i></i><em data-v>0</em></div>
+            <div class="metric" data-m="stability"><span>稳定</span><i></i><em data-v>0</em></div>
+          </div>
+          <p class="result-bonus" data-bonus></p>
+          <p class="result-blurb" data-blurb></p>
+          <a class="result-btn btn-game primary" id="result-back" href="play.html">回到旅程（带着评分）</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    /* 抢跑：即使 module 加载失败也保证 canvas 不挡 HUD 点击 */
+    document.getElementById("c")?.style.setProperty("pointer-events", "none", "important");
+  </script>
+  <script src="js/asset-fallback.js?v=5"></script>
+  <script type="module" src="js/music-level.js?v=27"></script>
+</body>
+</html>

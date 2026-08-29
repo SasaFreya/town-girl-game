@@ -1,0 +1,252 @@
+{
+  "packId": "official-weekend-life",
+  "version": 1,
+  "type": "events",
+  "title": "官方 · 周末生活",
+  "author": "城漂",
+  "events": [
+    {
+      "eventId": "weekend_bake_cake",
+      "title": "周末 · 在家做蛋糕",
+      "tags": ["weekend"],
+      "priority": 10,
+      "trigger": { "weekend": true },
+      "dialogues": [
+        {
+          "nodeId": "start",
+          "speaker": "narrator",
+          "text": "周六醒来，窗外光很软。你打开冰箱，还有两颗鸡蛋和半盒低筋粉。",
+          "nextNode": "choice_1"
+        },
+        {
+          "nodeId": "choice_1",
+          "type": "choice",
+          "choices": [
+            {
+              "text": "认真按教程做戚风",
+              "effects": { "mindset": 8, "energy": -10 },
+              "flags": { "weekend_baked": true },
+              "nextNode": "bake_serious"
+            },
+            {
+              "text": "随便搅搅，烤成什么样算什么样",
+              "effects": { "mindset": 12, "energy": -5 },
+              "nextNode": "bake_lazy"
+            },
+            {
+              "text": "还是点外卖吧，厨房留给明天",
+              "effects": { "mindset": 3, "money": -35 },
+              "nextNode": "order_out"
+            }
+          ]
+        },
+        {
+          "nodeId": "bake_serious",
+          "speaker": "player",
+          "text": "（盯着烤箱）不能塌…不能塌…",
+          "nextNode": "end"
+        },
+        {
+          "nodeId": "bake_lazy",
+          "speaker": "narrator",
+          "text": "蛋糕涨得有点歪，但满屋都是奶香。你挖了一勺，觉得这样也行。",
+          "nextNode": "end"
+        },
+        {
+          "nodeId": "order_out",
+          "speaker": "narrator",
+          "text": "外卖敲门时，你刚好刷完一集剧。休息也是周末的一种完成。",
+          "nextNode": "end"
+        },
+        {
+          "nodeId": "end",
+          "type": "ending",
+          "speaker": "narrator",
+          "text": "这个周末，你给自己留了一点甜。"
+        }
+      ]
+    },
+    {
+      "eventId": "weekend_city_walk",
+      "title": "周末 · 去城里走走",
+      "tags": ["weekend"],
+      "priority": 10,
+      "trigger": { "weekend": true },
+      "dialogues": [
+        {
+          "nodeId": "start",
+          "speaker": "narrator",
+          "text": "天气不算完美，但适合乱走。你想去哪个方向？",
+          "nextNode": "choice_1"
+        },
+        {
+          "nodeId": "choice_1",
+          "type": "choice",
+          "choices": [
+            {
+              "text": "老街区 · 看骑楼与烟火",
+              "effects": { "mindset": 10, "social": 3 },
+              "flags": { "walked_old_town": true },
+              "nextNode": "old_town"
+            },
+            {
+              "text": "江边 / 公园 · 吹风发呆",
+              "effects": { "mindset": 14, "energy": 5 },
+              "nextNode": "river"
+            },
+            {
+              "text": "商场里逛一圈（不下单）",
+              "effects": { "mindset": 4, "social": 5 },
+              "nextNode": "mall"
+            }
+          ]
+        },
+        {
+          "nodeId": "old_town",
+          "speaker": "narrator",
+          "text": "阿婆在晾衣服，猫在檐下打盹。你慢慢走，不用赶时间。",
+          "nextNode": "end"
+        },
+        {
+          "nodeId": "river",
+          "speaker": "player",
+          "text": "（呼气）好像没那么紧了。",
+          "nextNode": "end"
+        },
+        {
+          "nodeId": "mall",
+          "speaker": "narrator",
+          "text": "试喷了三款香水，最后什么都没买。但心情松了一点。",
+          "nextNode": "end"
+        },
+        {
+          "nodeId": "end",
+          "type": "ending",
+          "speaker": "narrator",
+          "text": "城还是那座城，但你今天和它相处得不错。"
+        }
+      ]
+    },
+    {
+      "eventId": "weekend_stay_home",
+      "title": "周末 · 宅在家里",
+      "tags": ["weekend"],
+      "priority": 10,
+      "trigger": { "weekend": true },
+      "dialogues": [
+        {
+          "nodeId": "start",
+          "speaker": "narrator",
+          "text": "窗帘只拉开一半。今天似乎适合什么都不做。",
+          "nextNode": "choice_1"
+        },
+        {
+          "nodeId": "choice_1",
+          "type": "choice",
+          "choices": [
+            {
+              "text": "大扫除 · 把房间收拾一遍",
+              "effects": { "mindset": 6, "energy": -15 },
+              "flags": { "cleaned_room": true },
+              "nextNode": "clean"
+            },
+            {
+              "text": "补觉 + 刷剧 · 彻底躺平",
+              "effects": { "mindset": 10, "energy": 15 },
+              "nextNode": "lazy"
+            },
+            {
+              "text": "开麦哼两首 · 在歌单里泡着",
+              "effects": { "mindset": 8 },
+              "flags": { "weekend_sang": true },
+              "nextNode": "sing"
+            }
+          ]
+        },
+        {
+          "nodeId": "clean",
+          "speaker": "narrator",
+          "text": "地板反光了，垃圾袋扎紧。房间像你终于能喘口气的样子。",
+          "nextNode": "end"
+        },
+        {
+          "nodeId": "lazy",
+          "speaker": "player",
+          "text": "（翻身）明天再努力吧。",
+          "nextNode": "end"
+        },
+        {
+          "nodeId": "sing",
+          "speaker": "narrator",
+          "text": "你外放一首喜欢的歌，跟着哼。跑调也没关系，只有你能听见。",
+          "nextNode": "end"
+        },
+        {
+          "nodeId": "end",
+          "type": "ending",
+          "speaker": "narrator",
+          "text": "宅不是浪费，是给下周的自己充电。"
+        }
+      ]
+    },
+    {
+      "eventId": "daily_coffee",
+      "title": "早晨的咖啡",
+      "priority": 5,
+      "trigger": { "weekday": true, "probability": 0.35 },
+      "dialogues": [
+        {
+          "nodeId": "start",
+          "speaker": "narrator",
+          "text": "便利店咖啡机前排着队。你还没完全醒。",
+          "nextNode": "choice_1"
+        },
+        {
+          "nodeId": "choice_1",
+          "type": "choice",
+          "choices": [
+            {
+              "text": "美式 · 提神但苦",
+              "effects": { "energy": 15, "money": -15, "mindset": -2 },
+              "nextNode": "america"
+            },
+            {
+              "text": "拿铁 · 贵一点但好喝",
+              "effects": { "energy": 15, "money": -25, "mindset": 3 },
+              "nextNode": "latte"
+            },
+            {
+              "text": "不买了 · 工位喝免费水",
+              "effects": { "energy": 5, "mindset": -5 },
+              "nextNode": "water"
+            }
+          ]
+        },
+        {
+          "nodeId": "america",
+          "speaker": "player",
+          "text": "（皱眉）好苦…但确实醒了。",
+          "nextNode": "end"
+        },
+        {
+          "nodeId": "latte",
+          "speaker": "player",
+          "text": "（满足）贵有贵的道理。",
+          "nextNode": "end"
+        },
+        {
+          "nodeId": "water",
+          "speaker": "narrator",
+          "text": "你看着同事的咖啡杯，有点羡慕，但也省下了钱。",
+          "nextNode": "end"
+        },
+        {
+          "nodeId": "end",
+          "type": "ending",
+          "speaker": "narrator",
+          "text": "新的一天开始了。"
+        }
+      ]
+    }
+  ]
+}

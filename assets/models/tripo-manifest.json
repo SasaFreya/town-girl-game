@@ -1,0 +1,99 @@
+{
+  "jobs": [
+    {
+      "id": "girl_base",
+      "task_id": "e8fe9837-ad5e-4878-8dd5-9451af7ad438",
+      "credits": 40.0
+    },
+    {
+      "id": "girl_rigged",
+      "task_id": "5b1d9b24-7ea5-4b51-83ae-3556077a2bb3",
+      "credits": 25.0,
+      "note": "tripo spec re-rig"
+    },
+    {
+      "id": "girl_walk.glb",
+      "credits": 20.0
+    },
+    {
+      "id": "girl_idle.glb",
+      "credits": 20.0
+    },
+    {
+      "id": "girl_sing.glb",
+      "credits": 20.0
+    },
+    {
+      "id": "fx_note_orb.glb",
+      "task_id": "cc013fa4-7c93-4ab6-9237-481b5d42b23b",
+      "credits": 30.0
+    },
+    {
+      "id": "fx_note_orb.glb",
+      "source": "assets/generated/props/tripo/fx_note_orb.png",
+      "task_id": "cf239f5f-2b4e-4bf4-92ee-453e6bb3d0aa",
+      "credits": 40.0
+    },
+    {
+      "id": "prop_path_block.glb",
+      "task_id": "5020ab51-6b2d-4059-b1da-668ffc098ca6",
+      "credits": 30.0
+    },
+    {
+      "id": "prop_donut_building.glb",
+      "source": "assets/generated/props/tripo/prop_donut_building.png",
+      "task_id": "672d2196-c931-47b9-914b-8e70cf7202ab",
+      "credits": 40.0
+    },
+    {
+      "id": "prop_path_block.glb",
+      "source": "assets/generated/props/tripo/prop_path_block.png",
+      "task_id": "d29e3cf8-c64d-4b99-91f7-6271697718a0",
+      "credits": 40.0
+    },
+    {
+      "id": "prop_tree_round.glb",
+      "source": "assets/generated/props/tripo/prop_tree_round.png",
+      "task_id": "9a34c832-ee81-481e-a2d1-0f38c259fb29",
+      "credits": 40.0
+    },
+    {
+      "id": "prop_candy_tower.glb",
+      "source": "assets/generated/props/tripo/prop_candy_tower.png",
+      "task_id": "a46c2834-50ea-4819-a443-66349f0f47a2",
+      "credits": 40.0
+    },
+    {
+      "id": "prop_cloud_building.glb",
+      "source": "assets/generated/props/tripo/prop_cloud_building.png",
+      "task_id": "c32b3f56-660b-4109-a20a-7b527d7ecedc",
+      "credits": 40.0
+    },
+    {
+      "id": "prop_donut_building.glb",
+      "source": "assets/generated/props/tripo/prop_donut_building.png",
+      "task_id": "1b6be52c-ae5d-48d0-86d5-7c057ba28b20",
+      "credits": 40.0
+    },
+    {
+      "id": "prop_tree_round.glb",
+      "source": "assets/generated/props/tripo/prop_tree_round.png",
+      "task_id": "059a7a36-d725-4dc5-8e4b-8367269e48a8",
+      "credits": 40.0
+    },
+    {
+      "id": "prop_bush_pastel.glb",
+      "source": "assets/generated/props/tripo/prop_bush_pastel.png",
+      "task_id": "e88681bf-eb69-4de2-ac3e-eb3870dfebe3",
+      "credits": 40.0
+    },
+    {
+      "id": "prop_pine_soft.glb",
+      "source": "assets/generated/props/tripo/prop_pine_soft.png",
+      "task_id": "f0f27e7e-54c1-46bf-bbb0-d9ad8b8c18f2",
+      "credits": 40.0
+    }
+  ],
+  "updated_at": "2026-08-29T20:10:22Z",
+  "balance_remaining": 2840
+}

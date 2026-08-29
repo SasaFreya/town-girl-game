@@ -1,0 +1,17 @@
+{
+  "packId": "user_001_hiphop",
+  "version": 1,
+  "type": "dances",
+  "title": "街舞扩展",
+  "dances": [
+    {
+      "danceType": "hiphop",
+      "framesPerVersion": 12,
+      "unlockCondition": { "flags": { "chose_dance_class": true } },
+      "sprites": {
+        "awkward": "sprites/hiphop_awkward.png",
+        "graceful": "sprites/hiphop_graceful.png"
+      }
+    }
+  ]
+}

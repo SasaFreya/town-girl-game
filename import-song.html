@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="landscape-app">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>导入歌曲 · 城漂</title>
+  <link rel="stylesheet" href="css/landscape.css" />
+  <link rel="stylesheet" href="css/game-art.css" />
+  <link rel="stylesheet" href="css/companion.css" />
+  <link rel="stylesheet" href="css/visual-system.css?v=4" />
+</head>
+<body>
+  <div class="game-shell">
+    <div class="game-stage">
+      <main class="art-page companion-page">
+        <div class="art-scene" data-mood="warm" aria-hidden="true">
+          <img src="assets/generated/scenes/scene-dorm-night.png" alt="" />
+          <div class="art-vignette"></div>
+          <div class="art-grain"></div>
+        </div>
+        <div class="companion-ui art-ui">
+          <header class="companion-header art-panel">
+            <p class="art-eyebrow">UGC · 歌曲包</p>
+            <h1 class="art-title">导入一首歌</h1>
+            <p class="art-sub">在 QQ音乐 / 网易云听到喜欢的歌 → 填信息 → 加入你的歌单（自备音乐跟唱）</p>
+          </header>
+
+          <form class="import-form art-panel" id="song-form">
+            <label>歌曲名 <input name="title" required placeholder="夏日微风" /></label>
+            <label>歌曲 ID（英文） <input name="id" required pattern="[a-z0-9_-]+" placeholder="summer_breeze" /></label>
+            <label>场景
+              <select name="scene" required>
+                <option value="dorm_night">宿舍夜</option>
+                <option value="cafe_warm">咖啡馆</option>
+                <option value="office_mirror">工位镜前</option>
+                <option value="library_quiet">图书馆</option>
+                <option value="campus_path">校园路</option>
+                <option value="prep_desk">备考桌</option>
+              </select>
+            </label>
+            <label>心情标签
+              <select name="mood">
+                <option value="relaxed">relaxed · 治愈</option>
+                <option value="energetic">energetic · 释放</option>
+                <option value="melancholy">melancholy · 心事</option>
+                <option value="focus">focus · 专注</option>
+              </select>
+            </label>
+            <label>一句话介绍 <input name="intro" placeholder="风吹过窗台…" /></label>
+            <div class="import-row">
+              <button type="submit" class="btn-game primary">加入歌单</button>
+              <a class="btn-game ghost" href="home.html">取消</a>
+            </div>
+            <p id="form-msg"></p>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/asset-fallback.js?v=2"></script>
+  <script type="module" src="js/import-song-page.js"></script>
+</body>
+</html>

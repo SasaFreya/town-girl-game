@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>城漂节拍 · Rhythm MVP</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/visual-system.css?v=3" />
+</head>
+<body>
+  <div id="app">
+    <!-- 启动页 -->
+    <section id="screen-home" class="screen active">
+      <header class="hero">
+        <p class="nav-links"><a href="hub.html">← 项目枢纽</a></p>
+        <p class="eyebrow">Town Girl · Rhythm MVP</p>
+        <h1>城漂节拍</h1>
+        <p class="subtitle">点内置关卡曲直接玩；也可上传本地 MP3。正版流行歌请用你自己的文件，不会从网上扒侵权资源。</p>
+      </header>
+
+      <div class="playlist" id="builtin-playlist" aria-label="内置歌单">
+        <!-- filled by main.js -->
+      </div>
+
+      <label class="upload-card" for="file-input">
+        <input id="file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg" hidden />
+        <span class="upload-icon" aria-hidden="true">♪</span>
+        <span class="upload-title">或上传本地音频</span>
+        <span class="upload-hint">张惠妹 / 林俊杰等请自备 MP3 · 仅本地分析</span>
+      </label>
+
+      <div id="analysis-panel" class="panel hidden">
+        <div class="meta-row">
+          <div>
+            <span class="label">歌曲</span>
+            <strong id="song-name">—</strong>
+          </div>
+          <div>
+            <span class="label">时长</span>
+            <strong id="song-duration">—</strong>
+          </div>
+          <div>
+            <span class="label">BPM</span>
+            <strong id="song-bpm">—</strong>
+          </div>
+          <div>
+            <span class="label">音符</span>
+            <strong id="song-notes">—</strong>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>节选起点（秒）</span>
+          <input id="clip-start" type="number" min="0" step="0.5" value="0" />
+        </label>
+        <label class="field">
+          <span>节选时长（秒，建议 45）</span>
+          <input id="clip-length" type="number" min="15" max="120" step="5" value="45" />
+        </label>
+        <label class="field">
+          <span>难度</span>
+          <select id="difficulty">
+            <option value="easy">简单 · 每拍 1 音</option>
+            <option value="normal" selected>标准 · 强弱拍</option>
+            <option value="hard">困难 · 更密</option>
+          </select>
+        </label>
+
+        <div class="actions">
+          <button id="btn-regen" class="btn ghost" type="button">重新生成谱面</button>
+          <button id="btn-play" class="btn primary" type="button">开始游玩</button>
+        </div>
+        <p id="analysis-status" class="status"></p>
+      </div>
+    </section>
+
+    <!-- 游戏页 -->
+    <section id="screen-game" class="screen">
+      <div class="hud">
+        <div class="hud-left">
+          <span id="hud-score">0</span>
+          <span class="hud-label">SCORE</span>
+        </div>
+        <div class="hud-center">
+          <span id="hud-judgment" class="judgment"></span>
+          <span id="hud-combo" class="combo"></span>
+        </div>
+        <div class="hud-right">
+          <span id="hud-accuracy">100%</span>
+          <span class="hud-label">ACC</span>
+        </div>
+      </div>
+
+      <canvas id="game-canvas" width="390" height="700" aria-label="节奏轨道"></canvas>
+
+      <div class="lane-keys" aria-hidden="true">
+        <kbd>D</kbd><kbd>F</kbd><kbd>J</kbd>
+      </div>
+
+      <div class="game-actions">
+        <button id="btn-pause" class="btn ghost" type="button">暂停</button>
+        <button id="btn-quit" class="btn ghost" type="button">退出</button>
+      </div>
+      <p class="tip">键盘 D / F / J 对应三轨，或点击轨道；也可用麦克风音量触发最近音符。</p>
+    </section>
+
+    <!-- 结算页 -->
+    <section id="screen-result" class="screen">
+      <header class="hero compact">
+        <h1>关卡完成</h1>
+        <p id="result-song" class="subtitle"></p>
+      </header>
+      <div class="result-grid">
+        <div><span class="label">评级</span><strong id="result-rank">B</strong></div>
+        <div><span class="label">分数</span><strong id="result-score">0</strong></div>
+        <div><span class="label">准确率</span><strong id="result-acc">0%</strong></div>
+        <div><span class="label">最大连击</span><strong id="result-combo">0</strong></div>
+        <div><span class="label">Perfect</span><strong id="result-perfect">0</strong></div>
+        <div><span class="label">Good</span><strong id="result-good">0</strong></div>
+        <div><span class="label">Miss</span><strong id="result-miss">0</strong></div>
+      </div>
+      <p id="result-flavor" class="flavor"></p>
+      <div class="actions">
+        <button id="btn-retry" class="btn ghost" type="button">再来一次</button>
+        <button id="btn-home" class="btn primary" type="button">换首歌</button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

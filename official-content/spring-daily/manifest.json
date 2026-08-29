@@ -1,0 +1,38 @@
+{
+  "packId": "official-spring-daily",
+  "version": 1,
+  "type": "mixed",
+  "title": "官方 · 春日日常包",
+  "author": "城漂",
+  "songs": [
+    {
+      "id": "official_spring_walk",
+      "title": "春天 · 路边哼唱",
+      "scene": "campus_path",
+      "slot": "official_spring_walk",
+      "unlock": "start",
+      "intro": "官方扩展 · 季节限定日常。",
+      "tags": ["官方", "春日"],
+      "mood": "relaxed"
+    }
+  ],
+  "events": [
+    {
+      "eventId": "official_sakura_bench",
+      "title": "公园长椅",
+      "trigger": { "mode": "companion", "probability": 0.4 },
+      "dialogues": [
+        { "speaker": "narrator", "text": "公园长椅上落了几瓣花。你坐了一会儿，没拍照。" }
+      ]
+    }
+  ],
+  "storyBeats": [
+    {
+      "id": "beat-official-spring-home",
+      "trigger": { "onHome": true },
+      "lines": [
+        { "who": "旁白", "text": "春天来了。歌单里多了一首官方日常曲——「春天 · 路边哼唱」。" }
+      ]
+    }
+  ]
+}

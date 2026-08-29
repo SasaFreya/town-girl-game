@@ -1,0 +1,11 @@
+.DS_Store
+.venv/
+node_modules/
+*.log
+.env*
+user-content/songs/
+user-content/events/
+user-content/dances/
+user-content/characters/
+!user-content/templates/
+!user-content/README.md

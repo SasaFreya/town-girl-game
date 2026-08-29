@@ -1,0 +1,56 @@
+{
+  "nodeType": "interview",
+  "title": "面试 · {{location}}",
+  "subtitle": "{{emotion}}的求职日",
+  "background": {
+    "scene": "office_mirror",
+    "colors": { "primary": "#C5B9CD", "sky": "#E8E0F0" }
+  },
+  "prologue": {
+    "lines": [
+      "你站在 {{location}} 的写字楼前。",
+      "玻璃幕墙反射着阳光，晃得你睁不开眼。",
+      "包里装着昨晚改到三点的简历。",
+      "深呼吸——你想唱首歌，给自己壮胆。"
+    ]
+  },
+  "branches": {
+    "S": {
+      "lines": [
+        "你对答如流，HR 眼睛亮了。",
+        "三天后，你收到了 offer 邮件。",
+        "{{location}} 的阳光，第一次这么温柔。"
+      ],
+      "ending": "自信"
+    },
+    "A": {
+      "lines": [
+        "有几个问题答得一般，但你很真诚。",
+        "HR 说：「你的态度很好，我们考虑下。」",
+        "你走出大楼，觉得 {{location}} 也没那么可怕。"
+      ],
+      "ending": "踏实"
+    },
+    "B": {
+      "lines": [
+        "面试搞砸了，你在洗手间多待了十分钟。",
+        "但出来时，你对着镜子说：「下次会更好。」",
+        "{{location}} 很大，机会还有很多。"
+      ],
+      "ending": "坚韧"
+    },
+    "C": {
+      "lines": [
+        "你唱到一半忘词了，尴尬得想钻进地缝。",
+        "但 HR 递来纸巾：「没关系，你很有勇气。」",
+        "原来 {{location}} 的陌生人，也可以很温柔。"
+      ],
+      "ending": "成长"
+    }
+  },
+  "epilogue": {
+    "positive": "你学会了，{{location}} 不只有拒绝，还有下一次机会。",
+    "negative": "虽然 {{location}} 给了你一拳，但你还没倒下。",
+    "neutral": "这就是 {{location}}，有赢有输，但你来了。"
+  }
+}

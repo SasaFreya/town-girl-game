@@ -1,0 +1,301 @@
+/**
+ * 2D 美术框体 · 手绘纸感对话框 / 面板 / 信纸
+ * 品牌色：coral #F4A698 · mint #A8D5BA · cream #FDF8F0
+ * 统一内边距 --frame-padding (20px) · 文字对齐基准
+ */
+
+:root {
+  --frame-cream: #fdf8f0;
+  --frame-coral: #f4a698;
+  --frame-mint: #a8d5ba;
+  --frame-ink: #2d2d2d;
+  --frame-ink-dim: #8a8a8a;
+}
+
+/* ── 框体基础 mixin 逻辑 ── */
+.ui-frame-dialog,
+.ui-frame-panel,
+.ui-frame-paper,
+.story-app .bubble,
+.scene .bubble,
+.art-panel,
+.panel:not(.ml-prep),
+.karaoke-prep:not(.ml-prep),
+.dance-panel,
+.companion-panel,
+.cover-panel,
+.create-panel,
+.beat-modal-inner,
+.song-card,
+.hub .card,
+.paper {
+  position: relative;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/* ── 对话框 · VN 气泡 ── */
+.ui-frame-dialog,
+.story-app .bubble,
+.scene .bubble {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--frame-ink) !important;
+  padding: var(--frame-padding) !important;
+  padding-bottom: calc(var(--frame-padding) + 4px) !important;
+}
+
+.ui-frame-dialog::before,
+.story-app .bubble::before,
+.scene .bubble::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--frame-inset));
+  inset-bottom: calc(-1 * var(--frame-inset) - 10px);
+  background: url("../assets/generated/ui2d/frame-dialog.svg") center / 100% 100% no-repeat;
+  z-index: -1;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 12px rgba(212, 196, 176, 0.35));
+}
+
+.story-app .bubble p,
+.scene .bubble p,
+.ui-frame-dialog p {
+  color: var(--frame-ink) !important;
+  font-size: var(--font-body);
+  line-height: var(--line-height-body);
+  margin: 0 0 var(--space-1);
+  position: relative;
+  z-index: 1;
+}
+
+.story-app .bubble .next,
+.scene .bubble .next {
+  color: var(--frame-coral) !important;
+  position: relative;
+  z-index: 1;
+}
+
+.story-app .bubble .who,
+.scene .bubble .who {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  background: var(--frame-coral) !important;
+  color: #fff !important;
+  margin: 0 0 var(--space-1);
+  padding: 2px var(--space-1);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-caption);
+  font-weight: 700;
+}
+
+.story-app .bubble::after,
+.scene .bubble::after {
+  display: none !important;
+}
+
+/* ── 面板 / 卡片 ── */
+.ui-frame-panel,
+.art-panel:not(.ml-prep):not(.paper),
+.panel:not(.ml-prep):not(.paper),
+.karaoke-prep:not(.ml-prep),
+.dance-panel,
+.companion-panel,
+.cover-panel,
+.create-panel,
+.beat-modal-inner,
+.song-card,
+.hub .card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--frame-ink) !important;
+  padding: var(--frame-padding) !important;
+}
+
+.ui-frame-panel::before,
+.art-panel:not(.ml-prep):not(.paper)::before,
+.panel:not(.ml-prep):not(.paper)::before,
+.karaoke-prep:not(.ml-prep)::before,
+.dance-panel::before,
+.companion-panel::before,
+.cover-panel::before,
+.create-panel::before,
+.beat-modal-inner::before,
+.song-card::before,
+.hub .card::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--frame-inset));
+  background: url("../assets/generated/ui2d/frame-panel.svg") center / 100% 100% no-repeat;
+  z-index: -1;
+  pointer-events: none;
+  filter: drop-shadow(var(--shadow-card));
+}
+
+/* 面板内标题层级 */
+.art-panel h1,
+.art-panel h2,
+.companion-panel h2,
+.companion-panel h3,
+.dance-panel h2,
+.cover-panel h1,
+.create-panel h1,
+.art-title {
+  font-size: var(--font-title);
+  font-weight: 600;
+  margin: 0 0 var(--space-1);
+  color: var(--frame-ink) !important;
+}
+
+.companion-header.art-panel .art-title {
+  font-size: var(--font-display);
+}
+
+.art-eyebrow,
+.dance-kicker,
+.letter-eyebrow,
+.prep-kicker {
+  font-size: var(--font-caption);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--frame-ink-dim) !important;
+  margin: 0 0 var(--space-1);
+}
+
+.art-sub,
+.companion-header .art-sub,
+.song-intro,
+.letter-sub {
+  font-size: var(--font-caption);
+  color: var(--frame-ink-dim) !important;
+  line-height: var(--line-height-body);
+}
+
+.companion-stats span,
+.companion-stats strong,
+.song-card h3,
+.song-card p,
+.song-card strong {
+  color: var(--frame-ink) !important;
+}
+
+/* ── 信纸 ── */
+.ui-frame-paper,
+.paper {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: var(--frame-padding) !important;
+}
+
+.ui-frame-paper::before,
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--frame-inset));
+  background: url("../assets/generated/ui2d/frame-paper.svg") center / 100% 100% no-repeat;
+  z-index: -1;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 20px rgba(196, 180, 160, 0.3));
+}
+
+.paper pre,
+.paper p,
+.ui-frame-paper pre {
+  color: var(--frame-ink) !important;
+  font-size: var(--font-body);
+  line-height: var(--line-height-loose);
+}
+
+/* 信纸页 · 内滚 + 底栏按钮不叠字 */
+.letter-page .paper {
+  overflow: hidden !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.letter-page .paper::before {
+  z-index: 0;
+}
+
+.letter-page .paper-header,
+.letter-page .paper-body,
+.letter-page .paper-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.letter-page .dance-canvas-wrap {
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* ── 按钮 / 标签 ── */
+.btn-game.primary,
+.btn-primary,
+a.btn-game.primary {
+  position: relative;
+  background: var(--frame-coral) !important;
+  border: none !important;
+  box-shadow: var(--shadow-btn) !important;
+  color: #fff !important;
+  font-size: var(--font-body);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm) !important;
+}
+
+.tag,
+.art-tag {
+  background: var(--frame-mint) !important;
+  color: var(--frame-ink) !important;
+  border: none !important;
+  font-size: var(--font-caption);
+  padding: 4px var(--space-1);
+  border-radius: var(--radius-pill);
+}
+
+/* 统计块 · 框内小卡片 */
+.companion-stats div {
+  background: var(--frame-cream) !important;
+  border: 1px solid rgba(168, 213, 186, 0.35) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: var(--space-1) !important;
+}
+
+.companion-stats strong {
+  font-size: var(--font-number) !important;
+  color: var(--frame-coral) !important;
+}
+
+.companion-stats span {
+  font-size: var(--font-caption) !important;
+  color: var(--frame-ink-dim) !important;
+}
+
+/* 叙事页 header 链接保持浅色（叠在场景上） */
+.play header .back,
+.art-page header .back {
+  color: #fdf8f0 !important;
+}
+
+/* 音乐关 prep 面板 · 独立白卡（不用 SVG 框） */
+.ml-stage .karaoke-prep.ml-prep {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+  padding: var(--frame-padding) !important;
+}
+
+.ml-stage .karaoke-prep.ml-prep::before {
+  display: none;
+}

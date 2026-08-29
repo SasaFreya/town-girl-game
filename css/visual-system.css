@@ -1,0 +1,574 @@
+/**
+ * 城漂 · 统一视觉系统
+ * 依赖 design-tokens.css · 组件样式与叙事页深色舞台
+ */
+@import url("design-tokens.css");
+
+/* 叙事 / 剧情页保留深色舞台变量 */
+.play,
+.story-app,
+.map-app,
+.scene-page {
+  --text-main: #f5f0eb;
+  --text-dim: rgba(245, 240, 235, 0.55);
+  --bg-deep: #1a1512;
+  --bg-card: rgba(55, 46, 38, 0.94);
+  --bg-card-soft: rgba(45, 38, 32, 0.72);
+  --bg-input: rgba(26, 21, 18, 0.55);
+  --primary: #c4785a;
+  --primary-soft: #d49a7a;
+  --line: rgba(245, 240, 235, 0.08);
+  --line-strong: rgba(245, 240, 235, 0.14);
+  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* ── 全局字体 ── */
+html,
+body,
+.art-page,
+.story-app,
+.companion-page,
+.map-app,
+.hub,
+.play,
+#app {
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--text-main);
+  letter-spacing: 0.02em;
+}
+
+h1, h2, h3, .title, .art-title, .dance-ui h1 {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+}
+
+button, .btn, .btn-game, a.btn {
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  font-family: inherit;
+}
+
+.dialogue-text, .bubble p, pre, .paper pre, .event-dialogue, .desc, .flavor {
+  line-height: var(--line-height-loose);
+}
+
+/* ══════════════════════════════════════
+   按钮 · primary / ghost / subtle
+   ══════════════════════════════════════ */
+
+.btn-primary,
+.btn.primary,
+.btn-game.primary,
+.btn-game.create-submit,
+.start-sing.btn-game,
+.result-btn.btn-game,
+#bubble-next,
+.byo-dismiss,
+button.primary,
+a.btn.primary,
+a.btn-game.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: var(--radius-sm) !important;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: none;
+  min-height: 40px;
+}
+
+.btn-primary:hover,
+.btn.primary:hover,
+.btn-game.primary:hover,
+#bubble-next:hover,
+.byo-dismiss:hover,
+a.btn.primary:hover,
+a.btn-game.primary:hover {
+  background: var(--primary-soft) !important;
+}
+
+.btn-ghost,
+.btn.ghost,
+.btn-game.ghost,
+a.btn.ghost,
+a.btn-game.ghost,
+.dance-actions .btn,
+.dance-actions a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  color: var(--text-dim) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 40px;
+}
+
+.btn-ghost:hover,
+.btn.ghost:hover,
+.btn-game.ghost:hover,
+.dance-actions .btn:hover,
+a.btn.ghost:hover {
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+  background: rgba(244, 166, 152, 0.08) !important;
+}
+
+.btn-game.subtle,
+.btn.subtle,
+a.btn-game.subtle,
+.art-back,
+.back,
+.nav-links a {
+  background: transparent !important;
+  color: var(--text-dim) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 6px var(--space-2);
+  font-size: var(--font-caption);
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.btn-game.subtle:hover,
+.back:hover,
+.art-back:hover,
+.nav-links a:hover {
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+.btn:disabled, .btn.disabled, button:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.bubble .next,
+.story-app .next,
+.play .next {
+  float: right;
+  border: 0;
+  background: transparent !important;
+  color: var(--primary) !important;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+  border-radius: 0;
+  min-height: auto;
+}
+
+.bubble .next:hover,
+.play .next:hover {
+  color: var(--primary-soft) !important;
+  transform: none;
+  box-shadow: none;
+}
+
+.choices button,
+.pick-grid button,
+.event-choice-btn,
+.chip,
+.fam,
+.door {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-sm) !important;
+  color: var(--text-main) !important;
+  padding: var(--space-1) var(--space-2);
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s, background 0.2s;
+  text-align: left;
+  font: inherit;
+  font-size: var(--font-body);
+}
+
+.choices button:hover,
+.pick-grid button:hover,
+.event-choice-btn:hover,
+.chip:hover,
+.fam:hover {
+  border-color: var(--primary) !important;
+  transform: translateY(-1px);
+}
+
+.chip.on,
+.fam.on,
+.door.active {
+  border-color: var(--primary) !important;
+  background: rgba(244, 166, 152, 0.12) !important;
+  outline: none;
+}
+
+/* ══════════════════════════════════════
+   陪伴页 · 不再强制深色卡片
+   ══════════════════════════════════════ */
+
+.companion-page,
+.cover-page,
+.letter-page,
+.create-page {
+  color: var(--color-text-primary);
+}
+
+.companion-page .card,
+.companion-page .art-panel,
+.companion-page .companion-panel,
+.companion-page .song-card,
+.cover-page .cover-panel,
+.letter-page .dance-panel,
+.letter-page .paper {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 叙事页深色卡片（ui-frames 会覆盖为透明+SVG；对话框除外） */
+.play .card,
+.beat-modal-inner,
+.upload-card,
+.result-grid,
+.pick-panel,
+.score-wrap,
+.pitch-label,
+#section-name,
+#timer,
+.live-metrics .metric,
+.result-beat,
+.subtitle-box {
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  color: var(--text-main);
+}
+
+.paper {
+  padding: var(--frame-padding);
+}
+
+.paper pre {
+  color: var(--text-main);
+  font-size: var(--font-body);
+  line-height: var(--line-height-loose);
+  margin: 0;
+}
+
+.bubble {
+  /* 框体与内边距由 ui-frames.css 统一 */
+  color: var(--text-main) !important;
+}
+
+/* ══════════════════════════════════════
+   表单
+   ══════════════════════════════════════ */
+
+input[type="text"],
+input[type="url"],
+input[type="file"],
+select,
+textarea,
+.field input,
+.field select,
+.import-form input,
+.import-form select,
+.create-ui input[type="text"] {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  padding: var(--space-1) var(--space-2);
+  font: inherit;
+  font-size: var(--font-body);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-dim);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* ══════════════════════════════════════
+   背景 / 舞台
+   ══════════════════════════════════════ */
+
+html.landscape-app,
+html.landscape-app body {
+  background: #1a2220;
+}
+
+.game-stage,
+#stage,
+.play,
+.ending-dance .game-stage {
+  background: var(--bg-deep);
+}
+
+.companion-page .game-stage,
+.cover-page .game-stage,
+.letter-page .game-stage,
+.create-page .game-stage {
+  background: var(--color-bg-cream);
+}
+
+.landscape-hint {
+  color: rgba(253, 248, 240, 0.45);
+}
+
+.art-scene {
+  position: absolute !important;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.art-scene.scene-missing {
+  background: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(244, 166, 152, 0.12), transparent),
+    linear-gradient(180deg, #faf4ec 0%, #fdf8f0 55%, #f0e8dc 100%);
+}
+
+.art-scene.scene-missing img {
+  display: none;
+}
+
+.art-ui,
+.companion-ui,
+.letter-ui,
+.cover-ui,
+.create-ui {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  min-height: 0;
+  pointer-events: auto;
+}
+
+.art-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(26, 21, 18, 0.35);
+  pointer-events: none;
+}
+
+.companion-page .art-scene::before,
+.cover-page .art-scene::before,
+.letter-page .art-scene::before,
+.create-page .art-scene::before {
+  background: rgba(253, 248, 240, 0.55);
+}
+
+.art-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at center, transparent 40%, rgba(26, 21, 18, 0.5) 100%);
+  pointer-events: none;
+}
+
+.companion-page .art-scene::after,
+.cover-page .art-scene::after,
+.letter-page .art-scene::after,
+.create-page .art-scene::after {
+  background: radial-gradient(circle at center, transparent 55%, rgba(253, 248, 240, 0.35) 100%);
+}
+
+.art-vignette {
+  z-index: 2;
+  background:
+    linear-gradient(90deg, rgba(26, 21, 18, 0.45) 0%, transparent 38%, transparent 62%, rgba(26, 21, 18, 0.35) 100%),
+    linear-gradient(0deg, rgba(26, 21, 18, 0.5) 0%, transparent 42%, rgba(26, 21, 18, 0.12) 100%);
+}
+
+.companion-page .art-vignette,
+.cover-page .art-vignette,
+.letter-page .art-vignette,
+.create-page .art-vignette {
+  background:
+    linear-gradient(90deg, rgba(253, 248, 240, 0.4) 0%, transparent 35%, transparent 65%, rgba(253, 248, 240, 0.3) 100%),
+    linear-gradient(0deg, rgba(253, 248, 240, 0.35) 0%, transparent 40%, rgba(253, 248, 240, 0.1) 100%);
+}
+
+.art-grain { z-index: 3; }
+
+.char-cutout,
+.art-actor,
+.play .actor {
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.25));
+  background: none !important;
+}
+
+.art-actor img,
+.play .actor img,
+.char-cutout img {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  background: transparent !important;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+/* ══════════════════════════════════════
+   页面局部
+   ══════════════════════════════════════ */
+
+.beat-modal {
+  background: rgba(45, 45, 45, 0.35);
+}
+
+.companion-toast {
+  background: var(--color-text-primary);
+  color: var(--color-bg-cream);
+  border: none;
+}
+
+.companion-stats strong, .h-grade, #history-full em, .event-title {
+  color: var(--color-coral);
+}
+
+.companion-stats span, .h-at, #history-full time, .event-done, .event-prompt {
+  color: var(--color-text-secondary);
+}
+
+#history-list li, #history-full li {
+  border-bottom-color: var(--line);
+}
+
+#hud .back,
+#hud .return-play {
+  border-radius: var(--radius-pill);
+  font-size: var(--font-caption);
+  padding: 6px var(--space-2);
+}
+
+#hud .return-play {
+  background: var(--color-coral) !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+.mic-btn {
+  background: var(--color-card-white) !important;
+  border: 1px solid var(--line) !important;
+}
+
+.mic-btn.on {
+  outline: 2px solid var(--color-coral);
+}
+
+.pitch-rail {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border-color: var(--line) !important;
+}
+
+.pitch-target {
+  background: rgba(244, 166, 152, 0.35) !important;
+  border-color: var(--color-coral) !important;
+}
+
+.progress-bar {
+  background: rgba(255, 255, 255, 0.55) !important;
+}
+
+.progress-bar i {
+  background: linear-gradient(90deg, var(--color-mint), var(--color-coral)) !important;
+}
+
+.center-toast.perfect { color: #e8c547; }
+
+.btn-game {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 0;
+  min-width: 120px;
+  cursor: pointer;
+}
+
+.art-title, .cover-panel h1, .companion-header h1 {
+  color: var(--text-main);
+}
+
+.art-tagline {
+  color: var(--text-main);
+}
+
+.tag {
+  background: var(--color-mint);
+  color: var(--color-text-primary);
+  border: none;
+  box-shadow: none;
+  padding: 4px var(--space-1);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-caption);
+}
+
+.achievement-list li {
+  box-shadow: none;
+}
+
+.achievement-list li.locked {
+  opacity: 0.45;
+}
+
+.daily-bar p {
+  color: var(--text-main);
+}
+
+#daily-streak {
+  color: var(--color-coral);
+}
+
+.sub-head {
+  color: var(--text-main);
+}
+
+.prep-kicker, .prep-note, .app-hints, #live-label {
+  color: var(--color-text-secondary);
+}
+
+.byo-title {
+  color: var(--text-main);
+}
+
+.byo-text {
+  color: var(--color-text-secondary);
+}
+
+.byo-text strong {
+  color: var(--text-main);
+}
+
+.meta-row .label, .field span, .result-grid .label, .hud-label {
+  color: var(--text-dim);
+}
+
+.chapter, .whoami, .play .meta {
+  color: var(--text-main);
+}
+
+.error {
+  color: #d4847a;
+}

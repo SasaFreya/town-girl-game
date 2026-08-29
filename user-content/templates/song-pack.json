@@ -1,0 +1,19 @@
+{
+  "packId": "user_001_summer",
+  "version": 1,
+  "type": "songs",
+  "title": "我的夏日歌单",
+  "author": "玩家小A",
+  "songs": [
+    {
+      "id": "summer_breeze",
+      "title": "夏日微风",
+      "scene": "dorm_night",
+      "slot": "summer_breeze",
+      "unlock": "start",
+      "mood": "relaxed",
+      "intro": "风吹过窗台，阳光洒进来。",
+      "tags": ["治愈", "夏日"]
+    }
+  ]
+}

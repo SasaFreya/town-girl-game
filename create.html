@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="landscape-app">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>创建角色 · 城漂</title>
+  <link rel="stylesheet" href="css/landscape.css" />
+  <link rel="stylesheet" href="css/game-art.css" />
+  <link rel="stylesheet" href="css/design-tokens.css?v=3" />
+  <link rel="stylesheet" href="css/visual-system.css?v=9" />
+  <link rel="stylesheet" href="css/ui-frames.css?v=3" />
+  <link rel="stylesheet" href="css/create.css?v=6" />
+</head>
+<body>
+  <div class="game-shell">
+    <div class="game-stage">
+      <main class="art-page create-page cozy-page">
+        <div class="art-scene" data-mood="dream" aria-hidden="true">
+          <img src="assets/generated/scenes/scene-childhood-home.png?v=5" alt="" />
+          <div class="art-vignette"></div>
+          <div class="art-grain"></div>
+        </div>
+
+        <div class="create-ui art-ui">
+          <a class="art-back" href="cover.html">← 封面</a>
+          <div class="create-panel art-panel">
+            <div class="create-wizard">
+              <div class="wizard-progress" aria-hidden="true">
+                <div class="wizard-progress-fill" id="wizard-progress-fill"></div>
+              </div>
+
+              <div class="wizard-body">
+                <section class="wizard-step active" data-step="0">
+                  <h1>你是谁长大的</h1>
+                  <p class="lead">先写清出身与家。进游戏就是高三备考——城市要等高考后才选。</p>
+                  <label class="field">
+                    <span>怎么称呼你（可选）</span>
+                    <input id="name" type="text" maxlength="12" placeholder="例如：阿乔" />
+                  </label>
+                  <label class="field">
+                    <span>小时候主要生活在哪里 *</span>
+                    <input id="childhood" type="text" maxlength="40" placeholder="例如：粤西小城 / 河南县城…" required />
+                  </label>
+                  <label class="field">
+                    <span>在哪里读高中、参加高考 *</span>
+                    <input id="highschool" type="text" maxlength="40" placeholder="例如：广州某中学 / 老家一中…" required />
+                  </label>
+                </section>
+
+                <section class="wizard-step" data-step="1" hidden>
+                  <h1>你的性格</h1>
+                  <p class="lead">最多选 3 个面向——多面，但别贪多。</p>
+                  <fieldset class="field">
+                    <legend>性格（最多 3 个）*</legend>
+                    <div class="chips" id="traits"></div>
+                  </fieldset>
+                </section>
+
+                <section class="wizard-step" data-step="2" hidden>
+                  <h1>你的家</h1>
+                  <p class="lead">手足与家庭氛围，会悄悄影响后面的旁白。</p>
+                  <fieldset class="field">
+                    <legend>家里还有弟弟妹妹吗？</legend>
+                    <div class="families" id="siblings"></div>
+                    <label class="field nested">
+                      <span>补充一句（可选）</span>
+                      <input id="sibling-note" type="text" maxlength="60" placeholder="例如：妹妹中考年…" />
+                    </label>
+                    <label class="check">
+                      <input type="checkbox" id="only-child-pressure" />
+                      独生，但期待几乎都在我身上
+                    </label>
+                  </fieldset>
+                  <fieldset class="field">
+                    <legend>原生家庭氛围 *</legend>
+                    <div class="families" id="families"></div>
+                  </fieldset>
+                </section>
+
+                <section class="wizard-step" data-step="3" hidden>
+                  <h1>写一段生活</h1>
+                  <p class="lead">粘贴日记、随笔或聊天记录——系统会识别人生节点，生成属于你的关卡。（可跳过）</p>
+                  <label class="field">
+                    <span>生活记录（可选）</span>
+                    <textarea id="life-journal" rows="5" maxlength="500" placeholder="例如：昨天去广州面试，紧张得要死，HR问的问题都不会…"></textarea>
+                  </label>
+                  <button type="button" class="btn-game ghost parse-preview-btn" id="parse-preview">解析预览</button>
+                  <div class="parse-result hidden" id="parse-result" aria-live="polite"></div>
+                </section>
+              </div>
+
+              <p class="error" id="error" role="alert"></p>
+
+              <div class="wizard-nav">
+                <button type="button" class="btn-game ghost is-hidden" id="wizard-prev" hidden>上一步</button>
+                <button type="button" class="btn-game primary" id="wizard-next">下一步</button>
+                <button type="button" class="btn-game primary create-submit is-hidden" id="submit" hidden>生成我的关卡</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/asset-fallback.js?v=7"></script>
+  <script type="module" src="js/create.js?v=6"></script>
+</body>
+</html>

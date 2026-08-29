@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="landscape-app">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="screen-orientation" content="landscape" />
+  <title>城漂</title>
+  <link rel="stylesheet" href="css/landscape.css" />
+  <link rel="stylesheet" href="css/game-art.css" />
+  <link rel="stylesheet" href="css/cover.css?v=4" />
+  <link rel="stylesheet" href="css/design-tokens.css?v=2" />
+  <link rel="stylesheet" href="css/visual-system.css?v=8" />
+  <link rel="stylesheet" href="css/ui-frames.css?v=3" />
+</head>
+<body>
+  <div class="game-shell">
+    <div class="game-stage">
+      <main class="art-page cover-page cozy-page">
+        <div class="art-scene cover-bg" data-mood="warm" aria-hidden="true">
+          <img id="cover-scene" src="assets/generated/scenes/scene-cover-title.png" alt="" />
+          <div class="art-vignette"></div>
+          <div class="art-grain"></div>
+        </div>
+
+        <figure class="art-actor art-actor--cover">
+          <img id="cover-char-img" src="assets/generated/character/char-girl-vn-cutout.png?v=7" alt="主角" />
+        </figure>
+
+        <div class="cover-ui art-ui">
+          <div class="cover-panel art-panel pop-in">
+            <p class="art-eyebrow">A life of firsts · Town Girl</p>
+            <h1 class="art-title"></h1>
+            <p class="art-tagline">每一次第一次，都值得被温柔对待。</p>
+            <p class="art-sub">从高三备考出发 · 广州 / 深圳 / 北京 · 多面性格 · 不同的家 · 不同的信</p>
+            <div class="art-actions">
+              <a class="btn-game primary" id="btn-start" href="create.html">开始游戏</a>
+              <a class="btn-game ghost hidden" id="btn-continue" href="play.html">继续旅程</a>
+              <a class="btn-game primary hidden" id="btn-home" href="home.html">回城里</a>
+            </div>
+          </div>
+          <a class="btn-game subtle dev-link" href="hub.html">开发枢纽</a>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/asset-fallback.js?v=7"></script>
+  <script type="module" src="js/cover.js?v=3"></script>
+</body>
+</html>

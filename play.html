@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="landscape-app">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>旅程 · 城漂</title>
+  <link rel="stylesheet" href="css/landscape.css" />
+  <link rel="stylesheet" href="css/game-art.css" />
+  <link rel="stylesheet" href="css/play.css?v=6" />
+  <link rel="stylesheet" href="css/design-tokens.css?v=3" />
+  <link rel="stylesheet" href="css/visual-system.css?v=8" />
+  <link rel="stylesheet" href="css/ui-frames.css?v=6" />
+</head>
+<body>
+  <div class="game-shell">
+    <div class="game-stage">
+      <div class="play fill">
+        <header>
+          <a class="back" href="cover.html">封面</a>
+          <div class="meta">
+            <p class="chapter" id="chapter-title">—</p>
+            <p class="whoami" id="whoami"></p>
+          </div>
+        </header>
+        <section class="stage" id="stage" data-mood="neutral">
+          <div class="scene-bg">
+            <img class="scene-bg-img" id="bg-img" alt="" />
+            <div class="scene-vignette" aria-hidden="true"></div>
+            <div class="scene-grain" aria-hidden="true"></div>
+          </div>
+          <figure class="actor" id="actor" hidden>
+            <img id="actor-img" alt="" />
+          </figure>
+          <div class="bubble">
+            <span class="who" id="who">旁白</span>
+            <p id="line"></p>
+            <div class="choices hidden" id="choices"></div>
+            <button type="button" class="next" id="next">next ▸</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <script src="js/asset-fallback.js?v=7"></script>
+  <script type="module" src="js/play.js?v=5"></script>
+</body>
+</html>
