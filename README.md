@@ -1,46 +1,46 @@
 # 城漂
 
-封面开局 → 出身/性格/家庭 → 高三备考 → 广州/深圳/北京 → 大学与社交支线 → **一封信**。
+> **从故乡到一线，用一首歌壮胆，用一封信收束。**
 
-## SheNicest 2026 黑客松（提交）
+浏览器 叙事 + **哼唱跑酷** 游戏。核心不是「点选项看剧情」，而是：**你的生活输入会生长出新关卡**，**你的声音会驱动角色在彩虹跑道上前进**。
 
-| 项 | 说明 |
-|----|------|
-| 赛道 Topic | 仓库需添加 GitHub topic：**`shenicest-fission`**（全小写、连字符，拼写须完全一致） |
-| 项目文档 | [docs/PROJECT_DOC.md](docs/PROJECT_DOC.md) — SheNicest 完整项目说明（背景→检查清单） |
-| 提交要点 | [docs/SUBMISSION.md](docs/SUBMISSION.md) — 表单摘要、运行、录屏分镜 |
-| 玩法文字版 | [docs/GAMEPLAY.md](docs/GAMEPLAY.md) — 评审用规则说明 |
-| 可运行 Demo | 静态页 + 本地 HTTP（见下方） |
+---
 
-### 仓库 URL
+## 两大核心玩法
 
-当前本地 Git **尚未配置 `remote`**（`git remote -v` 为空）。请先创建 GitHub 仓库并关联，例如：
+### 1. 生长性 · 输入即关卡（产品灵魂）
 
-```bash
-cd ~/Projects/town-girl-game
-git remote add origin https://github.com/<你的用户名>/town-girl-game.git
-git push -u origin main   # 或 master，按你本地默认分支
+玩家粘贴一段真实生活记录（日记、面试、备考、恋爱…），前端本地解析：
+
+```
+生活文本 → LifeNodeParser（关键词 + 情感）
+         → Harness 模板填充（exam / interview …）
+         → 专属前情 + S/A/B/C 分支剧情 + 场景色调配置
+         → 写入「人生季」localStorage
 ```
 
-推送后仓库地址形如：`https://github.com/<你的用户名>/town-girl-game`
+- **零后端**：规则引擎 + JSON 模板，30 秒内看到「属于自己的关卡」
+- **创角第 4 步**：`create.html` 写生活记录 → 解析预览 → 生成关卡
+- 代码：`js/life-node-parser.js` · `js/story-generator.js` · `templates/*.json`
 
-### 设置 GitHub Topic
+### 2. 音乐玩法 · Melody Miles（核心交互）
 
-已登录 `gh` 时，在推送完成后执行（将 `OWNER/REPO` 换成你的仓库）：
+**哼唱就跑，静音就停** — 这是最主要的可玩循环：
 
-```bash
-gh repo edit OWNER/REPO --add-topic shenicest-fission
-```
+| 机制 | 说明 |
+|------|------|
+| 驱动 | 对着麦克风哼唱 / 外放音乐跟唱；无麦时 **按住空格** 亦可跑 |
+| 场景 | Three.js 粉彩城 + 无限彩虹跑道 + 哼唱驱动第三人称跑酷 |
+| 评分 | Web Audio 本地分析 → S/A/B/C/D，写入档案 |
+| 叙事联动 | **双因子**：剧情选项 × 哼唱评级 → 不同旁白与分支 |
 
-或在 GitHub 网页：**Repository → About → Topics** 中添加 `shenicest-fission`。
+入口：`music-level.html?song=exam`（主线备考关）或生长性管线生成的对应歌曲。
 
-验证：
+剧情（`play.html` 选项、2D 场景、结局信 + 精灵独舞）是**叙事容器**，承载音乐评分与人生输入的结果 — 不是游戏的全部。
 
-```bash
-gh repo view OWNER/REPO --json url,repositoryTopics
-```
+---
 
-## 玩家怎么开
+## 快速体验
 
 ```bash
 cd ~/Projects/town-girl-game
@@ -49,17 +49,28 @@ python3 -m http.server 5180
 
 打开 **http://127.0.0.1:5180/cover.html**
 
-1. 开始游戏  
-2. 填写童年地、高考地；选性格（多面最多3）与原生家庭  
-3. 进入高三剧情；可选音乐关卡壮胆  
-4. 选择城市（广/深/京）→ 社团/三下乡/实习/恋爱/团建/秋招…  
-5. 结局生成一封信  
+**推荐演示路径（评委 5 分钟）：**
 
-## 文档
+1. `create.html` — 创角 + **写一段生活**（如「昨天去广州面试，紧张死了」）→ 生成关卡  
+2. `play.html` — 看生成的前情 → 选「唱一首歌」  
+3. `music-level.html` — **哼唱或空格** → 角色在彩虹跑道前进 → 看评级  
+4. 回到剧情 → 分支旁白 → `letter.html` 结局信 + 独舞  
 
-- [docs/PROJECT_DOC.md](docs/PROJECT_DOC.md) / [docs/SUBMISSION.md](docs/SUBMISSION.md) / [docs/GAMEPLAY.md](docs/GAMEPLAY.md) — 项目文档、提交与玩法  
-- `docs/人生流程与角色系统.md` — 主流程与多面角色  
-- `docs/剧情叙事风格.md` / `docs/音乐关卡内部规范.md` / `docs/美术风格圣经.md`  
-- `.cursor/skills/town-girl-cozy-asset-gen/` — 生图 Skill  
+## SheNicest 2026 黑客松
 
-开发枢纽：`hub.html`
+| 项 | 说明 |
+|----|------|
+| 仓库 | https://github.com/jingwenliu123456-coder/town-girl-game |
+| Topic | **`shenicest-fission`**（已设置） |
+| 项目文档 | [docs/PROJECT_DOC.md](docs/PROJECT_DOC.md) |
+| 玩法说明 | [docs/GAMEPLAY.md](docs/GAMEPLAY.md) |
+| 提交要点 | [docs/SUBMISSION.md](docs/SUBMISSION.md) |
+
+## 技术栈
+
+Vanilla JS · Three.js（Melody Miles）· Web Audio 麦克风 · Tripo GLB · Cursor 生图 · localStorage · 静态 `http.server` 即可运行
+
+## 更多文档
+
+- `docs/人生流程与角色系统.md` · `docs/音乐关卡内部规范.md` · `docs/美术风格圣经.md`
+- 开发枢纽：`hub.html`
