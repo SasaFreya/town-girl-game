@@ -4,6 +4,26 @@
  */
 @import url("design-tokens.css");
 
+/* 陪伴页 · 全局排版缩小 10%（覆盖 design-tokens 刻度） */
+.companion-page {
+  container-type: inline-size;
+  --font-display: 25.2px;
+  --font-title: 18px;
+  --font-body: 14.4px;
+  --font-caption: 10.8px;
+  --font-number: 28.8px;
+  /* 立绘区 ≈ left 4% + width min(36%, 280px)；减去居中 UI 偏移 */
+  --companion-ui-offset: max(0px, (100cqw - var(--layout-max)) / 2);
+  --companion-text-inset: max(
+    56px,
+    calc(4cqw + min(36cqw, 280px) - var(--companion-ui-offset))
+  );
+}
+
+.companion-page .companion-ui .btn-game {
+  font-size: 13.5px;
+}
+
 .companion-page .companion-ui {
   position: relative;
   z-index: 5;
@@ -21,9 +41,11 @@
 
 .companion-ui--scroll {
   overflow-y: auto;
+  overflow-x: hidden;
   justify-content: flex-start;
   padding-bottom: var(--space-4);
   gap: var(--space-2);
+  -webkit-overflow-scrolling: touch;
 }
 
 /* ── Header 区域 ── */
@@ -80,12 +102,87 @@
   flex-shrink: 0;
 }
 
+.companion-actions--primary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.companion-actions--primary .btn-game {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (min-width: 720px) {
+  .companion-actions--primary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* 次要入口 · 小链接横排，避免与主按钮混排成「飘字」 */
+.companion-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+  margin: calc(-1 * var(--space-1)) 0 0;
+  padding-block: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(45, 45, 45, 0.1);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.companion-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px var(--space-1);
+  font-size: var(--font-caption);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.companion-link:hover {
+  color: var(--color-coral);
+  background: rgba(244, 166, 152, 0.1);
+}
+
+.companion-link:focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 2px;
+}
+
+.companion-secondary-sep {
+  color: rgba(45, 45, 45, 0.25);
+  user-select: none;
+  line-height: 1;
+}
+
 /* 滚动区内各块不随 flex 被压扁（否则面板叠字） */
 .companion-ui--scroll > .companion-panel,
 .companion-ui--scroll > #daily-event-wrap,
 .companion-ui--scroll > #weekly-panel,
-.companion-ui--scroll > .companion-grid {
+.companion-ui--scroll > .companion-grid,
+.companion-ui--scroll > .companion-actions,
+.companion-ui--scroll > .companion-secondary {
   flex-shrink: 0;
+}
+
+/* SVG 框体 stacking：避免 ::before 负 z-index 把正文压到框线下面 */
+.companion-page .companion-header.art-panel::before,
+.companion-page .companion-panel.art-panel::before {
+  z-index: 0;
+}
+
+.companion-page .companion-header.art-panel,
+.companion-page .companion-panel.art-panel {
+  isolation: isolate;
 }
 
 .companion-panel > h2,
@@ -93,7 +190,8 @@
 .companion-panel > p,
 .companion-panel > ul,
 .companion-panel > div,
-.companion-panel > .import-row {
+.companion-panel > .import-row,
+.companion-header.art-panel > * {
   position: relative;
   z-index: 1;
 }
@@ -109,11 +207,33 @@
 .companion-panel {
   display: flex;
   flex-direction: column;
+  gap: var(--space-1);
   min-width: 0;
 }
 
+/* 面板内文字区 · 必须 !important 压过 ui-frames.css 的 frame-padding */
+.companion-page .companion-panel.art-panel,
+.companion-page .companion-header.art-panel {
+  padding-top: calc(var(--frame-padding) + var(--space-1)) !important;
+  padding-inline-end: var(--frame-padding) !important;
+  padding-bottom: var(--frame-padding) !important;
+  padding-inline-start: calc(var(--frame-padding) + var(--companion-text-inset)) !important;
+}
+
+/* 面板外主/次操作 · 与面板文字左对齐 */
+.companion-page .companion-actions {
+  padding-inline-start: var(--companion-text-inset);
+  box-sizing: border-box;
+}
+
+.companion-page .companion-secondary {
+  padding-inline-start: var(--companion-text-inset);
+  padding-inline-end: var(--space-2);
+  box-sizing: border-box;
+}
+
 .companion-panel > .art-sub {
-  margin-bottom: var(--space-1);
+  margin: 0 0 var(--space-1);
 }
 
 @media (max-width: 720px) {
@@ -123,11 +243,14 @@
 }
 
 .companion-panel h2 {
-  margin: 0 0 var(--space-1);
+  margin: 0;
+  padding-bottom: var(--space-1);
 }
 
 .companion-panel h3.sub-head {
-  margin: var(--space-2) 0 var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--line);
   font-size: var(--font-body);
   font-weight: 600;
 }
@@ -297,21 +420,39 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
-  align-items: center;
+  align-items: stretch;
   margin-top: var(--space-1);
 }
 
-.import-row .btn-game {
-  min-height: 40px;
-  align-self: center;
-}
-
-.import-row label.btn-game {
+.companion-page .import-row .btn-game {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 40px;
+  min-width: 0;
+  line-height: 1.25;
+  box-sizing: border-box;
   margin: 0;
+}
+
+.companion-page .import-row label.btn-game {
   cursor: pointer;
+}
+
+.companion-page .btn-game.ghost {
+  color: var(--color-text-primary) !important;
+  border-color: rgba(45, 45, 45, 0.16) !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+}
+
+.companion-page .btn-game.subtle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  color: var(--color-text-primary) !important;
+  border-color: rgba(45, 45, 45, 0.14) !important;
+  background: rgba(255, 255, 255, 0.55) !important;
 }
 
 #import-msg {
@@ -327,7 +468,9 @@
 #import-status {
   font-size: var(--font-caption);
   color: var(--color-text-secondary);
-  margin-top: 4px;
+  margin: var(--space-1) 0 0;
+  line-height: var(--line-height-body);
+  word-break: break-word;
 }
 
 /* ── 成就 ── */
@@ -357,9 +500,17 @@
 }
 
 #growth-summary p {
-  margin: 0 0 var(--space-1);
+  margin: 0;
   font-size: var(--font-caption);
   line-height: var(--line-height-body);
+}
+
+#growth-summary p + p {
+  margin-top: var(--space-1);
+}
+
+#history-list li:first-child {
+  padding-top: 0;
 }
 
 /* ── 事件播放器 ── */
@@ -499,4 +650,69 @@
   font: inherit;
   background: var(--color-card-white);
   color: var(--color-text-primary);
+}
+
+/* ===== 应急修复补丁：文字与背景/立绘对齐（2026-08-30） ===== */
+
+/* 1. 修复 container query 导致 cqw 与 vw 不一致，文字被立绘覆盖或留白过多 */
+.companion-page {
+  --companion-text-inset: max(56px, calc(4vw + min(36vw, 280px) - max(0px, (100vw - var(--layout-max, 1200px)) / 2))) !important;
+}
+
+/* 2. 确保 art-panel 背景框（::before）覆盖整个元素含 padding，不再与文字错位 */
+.companion-page .companion-header.art-panel::before,
+.companion-page .companion-panel.art-panel::before {
+  position: absolute !important;
+  inset: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  margin: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+
+/* 3. 确保所有文字/内容在背景框之上 */
+.companion-page .companion-header.art-panel > *,
+.companion-page .companion-panel.art-panel > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* 4. 修复次要导航负 margin 导致的「飘字」/重叠 */
+.companion-secondary {
+  margin-top: 0 !important;
+  margin-bottom: var(--space-1) !important;
+}
+
+/* 5. 确保按钮文字垂直居中，防止不同长度按钮高度不齐 */
+.companion-page .btn-game {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: middle !important;
+  min-height: 40px !important;
+}
+
+/* 6. 防止立绘和 UI 层级冲突 */
+.companion-page .art-actor {
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+.companion-page .companion-ui {
+  z-index: 5 !important;
+}
+
+/* 7. 确保面板内标题/列表不溢出背景 */
+.companion-panel h2,
+.companion-panel h3 {
+  margin-top: 0 !important;
+  margin-bottom: var(--space-1) !important;
+}
+
+.companion-panel > ul,
+.companion-panel > div {
+  margin: 0 !important;
 }

@@ -6,7 +6,7 @@
   <title>城里 · Town Girl Game</title>
   <link rel="stylesheet" href="css/landscape.css" />
   <link rel="stylesheet" href="css/game-art.css" />
-  <link rel="stylesheet" href="css/companion.css?v=5" />
+  <link rel="stylesheet" href="css/companion.css?v=11" />
   <link rel="stylesheet" href="css/design-tokens.css?v=3" />
   <link rel="stylesheet" href="css/visual-system.css?v=7" />
   <link rel="stylesheet" href="css/ui-frames.css?v=4" />
@@ -42,14 +42,17 @@
             </div>
           </header>
 
-          <div class="companion-actions">
+          <div class="companion-actions companion-actions--primary">
             <a class="btn-game primary" id="btn-continue-story" href="play.html">继续故事</a>
             <a class="btn-game primary" id="daily-song-link" href="songs.html">今日推荐</a>
             <a class="btn-game primary" href="songs.html">歌单 · 开嗓</a>
             <a class="btn-game ghost" href="import-song.html">导入歌曲</a>
-            <a class="btn-game ghost" href="letter.html">重读那封信</a>
-            <a class="btn-game subtle" href="cover.html">封面</a>
           </div>
+          <nav class="companion-secondary" aria-label="更多入口">
+            <a class="companion-link" href="letter.html">重读那封信</a>
+            <span class="companion-secondary-sep" aria-hidden="true">·</span>
+            <a class="companion-link" href="cover.html">封面</a>
+          </nav>
 
           <section class="companion-panel art-panel" id="daily-event-wrap">
             <h2 id="daily-event-title">今日小事件</h2>

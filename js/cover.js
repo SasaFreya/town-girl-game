@@ -3,7 +3,7 @@
  */
 import { hasProfile, loadProfile, isCompanionMode } from "./profile.js";
 
-const TITLE = "Town Girl Game";
+const TITLE = "小镇女孩在城漂";
 const CHAR_MS = 200;
 
 function setupProfileButtons() {
