@@ -82,7 +82,7 @@
 在项目根目录：
 
 ```bash
-cd /Users/jingwen/Projects/town-girl-game
+cd town-girl-game  # 从仓库的上一级目录进入
 python3 -m http.server 5180
 ```
 

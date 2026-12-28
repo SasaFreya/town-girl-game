@@ -34,7 +34,7 @@ python3 -m venv ~/.local/tripo-mcp-api/.venv
 {
   "mcpServers": {
     "tripo3d": {
-      "command": "/Users/jingwen/Projects/town-girl-game/scripts/run-tripo-mcp.sh"
+      "command": "/absolute/path/to/town-girl-game/scripts/run-tripo-mcp.sh"
     }
   }
 }

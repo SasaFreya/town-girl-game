@@ -66,7 +66,7 @@ python3 -m http.server 5180
 
 | 项 | 说明 |
 |----|------|
-| 仓库 | https://github.com/jingwenliu123456-coder/town-girl-game |
+| 仓库 | https://github.com/SasaFreya/town-girl-game |
 | Topic | **`shenicest-fission`**（已设置） |
 | 项目文档 | [docs/PROJECT_DOC.md](docs/PROJECT_DOC.md) |
 | 玩法说明 | [docs/GAMEPLAY.md](docs/GAMEPLAY.md) |
