@@ -1,109 +1,51 @@
-html, body {
-  margin: 0;
-  height: 100%;
-  overflow: hidden;
-  background: #b8d4e3;
-  font-family: "Avenir Next", "PingFang SC", "Segoe UI", sans-serif;
-  color: #3d4a42;
+* { box-sizing:border-box }
+html,body,#c,#ui { margin:0; width:100%; height:100%; overflow:hidden }
+html { background:#c8e5e6; color:#40362c; font:15px 'Microsoft YaHei','PingFang SC',sans-serif }
+#c { touch-action:none; display:block; cursor:grab }
+#c:active { cursor:grabbing }
+#ui { position:fixed; inset:0; pointer-events:none; transition:opacity .24s; --pad:max(22px,3.2vw); --top:calc(env(safe-area-inset-top) + max(22px,4vh)); background:linear-gradient(0deg,#39241329,transparent 19%) }
+.mast,nav,#bubble { position:absolute; display:flex; align-items:center }
+.mast,nav { top:var(--top) }
+.mast { left:var(--pad); gap:14px; color:#fffbe8; text-shadow:0 1px 5px #57341588,0 0 22px #38260a69 }
+.badge { display:grid; place-items:center; width:57px; height:57px; background:#fff8e9; border-radius:50%; color:#d36740; box-shadow:0 4px 17px #5335182b; transform:rotate(-16deg) }
+.series { font-size:12px; font-weight:600; letter-spacing:3px }
+h1 { font:bold clamp(24px,2.4vw,35px) 'STKaiti','KaiTi','Songti SC',serif; margin:3px 0 0; letter-spacing:.1em }
+nav { right:var(--pad); gap:9px }
+button,a { font:inherit; pointer-events:auto; border:0; cursor:pointer; text-decoration:none; color:inherit; transition:transform .15s,background .16s; white-space:nowrap }
+button:hover,a:hover { transform:translateY(-2px); background:#fffefa }
+nav>* { height:41px; background:#fffbeeef; border-radius:24px; display:flex; gap:5px; align-items:center; justify-content:center; font-size:14px; padding:0 17px; box-shadow:0 2px 18px #3422121a }
+nav svg { width:17px; height:17px; stroke:currentColor; stroke-width:2; fill:none; stroke-linecap:round }
+#clear { padding:0; width:41px }
+#bubble { left:50%; transform:translateX(-50%); bottom:calc(6.7vh + env(safe-area-inset-bottom)); max-width:94vw; min-width:min(475px,94vw); padding:13px 15px 13px 24px; gap:18px; border-radius:14px; background:#fffbefef; border:1px solid #fffef3; box-shadow:0 7px 30px #301d0a25; backdrop-filter:blur(10px); transition:opacity .3s }
+.letter { transform:rotate(-10deg); flex:0 0 34px; display:flex }
+.letter svg { width:100% }
+#bubble p { margin:0; flex:1; font:600 18px/1.65 'STKaiti','KaiTi','Songti SC',serif; letter-spacing:.045em }
+#bubble-next { white-space:nowrap; display:flex; gap:8px; align-items:center; padding:0 15px; height:36px; font-size:14px; color:#fff9e9; border-radius:23px; background:#ab5338 }
+#bubble-next:hover { background:#89432e }
+#bubble-next span { font-size:21px; margin-top:-3px }
+#hint,#cine-sub { position:absolute; width:100%; text-align:center; color:#fff; pointer-events:none; text-shadow:0 1px 5px #40331c,0 0 10px #655439 }
+#hint { bottom:calc(2.5vh + env(safe-area-inset-bottom)); letter-spacing:.1em; font-size:12px; animation:dim 1s 7s both }
+#cine-sub { bottom:9vh; letter-spacing:.09em; font:600 22px 'KaiTi',serif }
+@keyframes dim { to { opacity:0 } }
+.hide #ui,.hide #cine-sub,#bubble.hidden { opacity:0;visibility:hidden }
+@media(max-width:650px) {
+ #ui { --pad:15px; --top:calc(env(safe-area-inset-top) + 19px) }
+ .badge { display:none }
+ .series { font-size:10px }
+ h1 { font-size:21px }
+ nav { gap:6px }
+ nav>* { font-size:12px; padding:0 11px; height:36px }
+ #clear { width:36px }
+ nav svg { width:15px }
+ #bubble { padding:11px 10px 11px 15px; gap:9px; bottom:calc(5vh + env(safe-area-inset-bottom)) }
+ #bubble p { font-size:16px }
+ #bubble-next { padding:0 11px; gap:5px; font-size:13px }
+ .letter { flex-basis:25px }
+ #hint { display:none }
 }
-#c {
-  display: block;
-  width: 100%;
-  height: 100%;
-  touch-action: none;
+@media(max-height:520px) {
+ #ui { --top:13px }
+ .badge,#hint { display:none }
+ #bubble { bottom:10px; padding:6px 13px }
+ #bubble p { font-size:16px }
 }
-#ui {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  padding: 16px 16px 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  z-index: 2;
-}
-#ui .back,
-#ui #bubble-next {
-  pointer-events: auto;
-}
-.back {
-  width: fit-content;
-  color: #e07a5f;
-  text-decoration: none;
-  font-size: 14px;
-  margin-bottom: 8px;
-}
-.eyebrow {
-  margin: 0;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #5f7d66;
-}
-h1 {
-  margin: 4px 0 2px;
-  font-size: 26px;
-  text-shadow: 0 1px 0 rgba(253, 248, 240, 0.6);
-}
-.sub {
-  margin: 0;
-  font-size: 13px;
-  color: #4d5c54;
-  opacity: 0.9;
-}
-.subtitle-box {
-  margin-top: auto;
-  margin-bottom: 120px;
-  text-align: center;
-  min-height: 3.2em;
-  color: #fff;
-  font-size: 16px;
-  line-height: 1.55;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
-  padding: 0 12px;
-  transition: opacity 0.4s;
-}
-.bubble {
-  pointer-events: auto;
-  align-self: center;
-  width: min(360px, 92%);
-  padding: 14px 14px 12px;
-  position: relative;
-  margin-bottom: 8px;
-}
-.bubble::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -8px;
-  transform: translateX(-50%);
-  border: 8px solid transparent;
-  border-top-color: rgba(253, 248, 240, 0.95);
-}
-.who {
-  display: inline-block;
-  background: #a8d5ba;
-  color: #2f4a38;
-  font-size: 12px;
-  font-weight: 650;
-  padding: 2px 8px;
-  border-radius: 999px;
-  margin-bottom: 6px;
-}
-.bubble p {
-  margin: 0 0 10px;
-  font-size: 15px;
-  line-height: 1.5;
-}
-#bubble-next {
-  float: right;
-  cursor: pointer;
-}
-.hint {
-  clear: both;
-  text-align: center;
-  font-size: 11px;
-  color: rgba(61, 74, 66, 0.65);
-  margin-top: 8px;
-}
-.bubble.hidden { display: none; }
